@@ -1,0 +1,195 @@
+{
+  "scale": 1.0,
+  "units": "mm",
+  "subject_dir": "/Volumes/T7_WHY_1T_1/Catsurfer/work/run_catlas/catlas_template_T1w",
+  "surface_style": {
+    "cortex": {
+      "base": "FreeSurfer pial surface",
+      "puff_mm": 2.4,
+      "puff_cycles": 3,
+      "taubin_presmooth_iters": 0,
+      "taubin_smooth_iters": 40
+    },
+    "whole_brain": {
+      "base": "brain mask marching cubes (0.5 mm grid)",
+      "gaussian_sigma_vox": 1.4,
+      "marching_cubes_level": 0.44,
+      "taubin_smooth_iters": 14
+    },
+    "cortex_raw_stats": {
+      "lh": {
+        "vertices": 19937,
+        "faces": 39870,
+        "watertight": true,
+        "winding_consistent": true,
+        "euler_number": 2,
+        "components": 1,
+        "area_mm2": 5140.7,
+        "volume_mm3": 11396.72,
+        "extents_mm": [
+          21.74,
+          29.98,
+          47.92
+        ],
+        "bounds_mm": [
+          [
+            -19.58,
+            -16.82,
+            -25.41
+          ],
+          [
+            2.16,
+            13.17,
+            22.51
+          ]
+        ]
+      },
+      "rh": {
+        "vertices": 19887,
+        "faces": 39770,
+        "watertight": true,
+        "winding_consistent": true,
+        "euler_number": 2,
+        "components": 1,
+        "area_mm2": 5008.17,
+        "volume_mm3": 11322.85,
+        "extents_mm": [
+          21.21,
+          29.56,
+          49.88
+        ],
+        "bounds_mm": [
+          [
+            -2.21,
+            -16.31,
+            -27.25
+          ],
+          [
+            19.0,
+            13.25,
+            22.63
+          ]
+        ]
+      }
+    },
+    "note": "Puffed/smoothed cortex is a visual and print-optimized surface, not for morphometry."
+  },
+  "meshes": {
+    "cat_cortex_pial_lh": {
+      "vertices": 19937,
+      "faces": 39870,
+      "watertight": true,
+      "winding_consistent": true,
+      "euler_number": 2,
+      "components": 1,
+      "area_mm2": 12571.05,
+      "volume_mm3": 28055.47,
+      "extents_mm": [
+        26.49,
+        34.34,
+        52.62
+      ],
+      "bounds_mm": [
+        [
+          -21.75,
+          -17.25,
+          0.0
+        ],
+        [
+          4.74,
+          17.09,
+          52.62
+        ]
+      ],
+      "file": "cat_cortex_pial_lh.stl",
+      "file_size_mb": 1.99
+    },
+    "cat_cortex_pial_rh": {
+      "vertices": 19887,
+      "faces": 39770,
+      "watertight": true,
+      "winding_consistent": true,
+      "euler_number": 2,
+      "components": 1,
+      "area_mm2": 12432.59,
+      "volume_mm3": 27991.24,
+      "extents_mm": [
+        25.94,
+        34.35,
+        54.21
+      ],
+      "bounds_mm": [
+        [
+          -4.19,
+          -17.1,
+          0.0
+        ],
+        [
+          21.75,
+          17.25,
+          54.21
+        ]
+      ],
+      "file": "cat_cortex_pial_rh.stl",
+      "file_size_mb": 1.99
+    },
+    "cat_cortex_pial_both": {
+      "vertices": 39824,
+      "faces": 79640,
+      "watertight": true,
+      "winding_consistent": true,
+      "euler_number": 4,
+      "components": 2,
+      "area_mm2": 25003.64,
+      "volume_mm3": 56046.71,
+      "extents_mm": [
+        43.49,
+        34.49,
+        54.26
+      ],
+      "bounds_mm": [
+        [
+          -21.75,
+          -17.25,
+          0.0
+        ],
+        [
+          21.75,
+          17.25,
+          54.26
+        ]
+      ],
+      "file": "cat_cortex_pial_both.stl",
+      "file_size_mb": 3.98
+    },
+    "cat_brain_whole": {
+      "vertices": 28886,
+      "faces": 57768,
+      "watertight": true,
+      "winding_consistent": true,
+      "euler_number": 2,
+      "components": 1,
+      "area_mm2": 4837.24,
+      "volume_mm3": 25895.57,
+      "extents_mm": [
+        39.12,
+        54.26,
+        33.02
+      ],
+      "bounds_mm": [
+        [
+          -19.56,
+          -27.13,
+          0.0
+        ],
+        [
+          19.56,
+          27.13,
+          33.02
+        ]
+      ],
+      "file": "cat_brain_whole.stl",
+      "file_size_mb": 2.89
+    }
+  }
+}

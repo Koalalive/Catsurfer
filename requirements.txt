@@ -1,0 +1,11 @@
+nibabel>=5.3
+numpy>=2.0
+scipy>=1.14
+scikit-image>=0.25
+trimesh>=4.0
+matplotlib>=3.9
+nilearn>=0.11
+pyvista>=0.44
+Pillow>=10
+pydicom>=2.4
+SimpleITK>=2.4

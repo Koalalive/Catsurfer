@@ -1,0 +1,195 @@
+{
+  "scale": 2.0,
+  "units": "mm",
+  "subject_dir": "work/run_catlas/catlas_template_T1w",
+  "surface_style": {
+    "cortex": {
+      "base": "FreeSurfer pial surface",
+      "puff_mm": 2.4,
+      "puff_cycles": 3,
+      "taubin_presmooth_iters": 0,
+      "taubin_smooth_iters": 40
+    },
+    "whole_brain": {
+      "base": "brain mask marching cubes (0.5 mm grid)",
+      "gaussian_sigma_vox": 1.4,
+      "marching_cubes_level": 0.44,
+      "taubin_smooth_iters": 14
+    },
+    "cortex_raw_stats": {
+      "lh": {
+        "vertices": 19937,
+        "faces": 39870,
+        "watertight": true,
+        "winding_consistent": true,
+        "euler_number": 2,
+        "components": 1,
+        "area_mm2": 5140.7,
+        "volume_mm3": 11396.72,
+        "extents_mm": [
+          21.74,
+          29.98,
+          47.92
+        ],
+        "bounds_mm": [
+          [
+            -19.58,
+            -16.82,
+            -25.41
+          ],
+          [
+            2.16,
+            13.17,
+            22.51
+          ]
+        ]
+      },
+      "rh": {
+        "vertices": 19887,
+        "faces": 39770,
+        "watertight": true,
+        "winding_consistent": true,
+        "euler_number": 2,
+        "components": 1,
+        "area_mm2": 5008.17,
+        "volume_mm3": 11322.85,
+        "extents_mm": [
+          21.21,
+          29.56,
+          49.88
+        ],
+        "bounds_mm": [
+          [
+            -2.21,
+            -16.31,
+            -27.25
+          ],
+          [
+            19.0,
+            13.25,
+            22.63
+          ]
+        ]
+      }
+    },
+    "note": "Puffed/smoothed cortex is a visual and print-optimized surface, not for morphometry."
+  },
+  "meshes": {
+    "cat_cortex_pial_lh": {
+      "vertices": 19937,
+      "faces": 39870,
+      "watertight": true,
+      "winding_consistent": true,
+      "euler_number": 2,
+      "components": 1,
+      "area_mm2": 50284.19,
+      "volume_mm3": 224443.74,
+      "extents_mm": [
+        52.98,
+        68.68,
+        105.24
+      ],
+      "bounds_mm": [
+        [
+          -43.49,
+          -34.49,
+          0.0
+        ],
+        [
+          9.49,
+          34.18,
+          105.24
+        ]
+      ],
+      "file": "cat_cortex_pial_lh.stl",
+      "file_size_mb": 1.99
+    },
+    "cat_cortex_pial_rh": {
+      "vertices": 19887,
+      "faces": 39770,
+      "watertight": true,
+      "winding_consistent": true,
+      "euler_number": 2,
+      "components": 1,
+      "area_mm2": 49730.36,
+      "volume_mm3": 223929.93,
+      "extents_mm": [
+        51.87,
+        68.69,
+        108.41
+      ],
+      "bounds_mm": [
+        [
+          -8.38,
+          -34.2,
+          0.0
+        ],
+        [
+          43.49,
+          34.49,
+          108.41
+        ]
+      ],
+      "file": "cat_cortex_pial_rh.stl",
+      "file_size_mb": 1.99
+    },
+    "cat_cortex_pial_both": {
+      "vertices": 39824,
+      "faces": 79640,
+      "watertight": true,
+      "winding_consistent": true,
+      "euler_number": 4,
+      "components": 2,
+      "area_mm2": 100014.55,
+      "volume_mm3": 448373.66,
+      "extents_mm": [
+        86.98,
+        68.99,
+        108.52
+      ],
+      "bounds_mm": [
+        [
+          -43.49,
+          -34.49,
+          0.0
+        ],
+        [
+          43.49,
+          34.49,
+          108.52
+        ]
+      ],
+      "file": "cat_cortex_pial_both.stl",
+      "file_size_mb": 3.98
+    },
+    "cat_brain_whole": {
+      "vertices": 28886,
+      "faces": 57768,
+      "watertight": true,
+      "winding_consistent": true,
+      "euler_number": 2,
+      "components": 1,
+      "area_mm2": 19348.96,
+      "volume_mm3": 207164.55,
+      "extents_mm": [
+        78.24,
+        108.52,
+        66.04
+      ],
+      "bounds_mm": [
+        [
+          -39.12,
+          -54.26,
+          0.0
+        ],
+        [
+          39.12,
+          54.26,
+          66.04
+        ]
+      ],
+      "file": "cat_brain_whole.stl",
+      "file_size_mb": 2.89
+    }
+  }
+}

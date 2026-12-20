@@ -1,0 +1,14 @@
+.venv/
+repos/
+work/
+data/
+/*_*/
+license.txt
+fs_license.txt
+*.license
+.env
+.DS_Store
+._*
+*.log
+__pycache__/
+*.pyc

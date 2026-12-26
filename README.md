@@ -8,7 +8,7 @@
 
 <table>
 <tr>
-<td width="33%" align="center"><a href="docs/CASES.md#人脑"><img src="docs/cases/human-oblique.jpg" alt="由 fsaverage5 左右曲面生成的人脑皮层"><br><strong>人脑</strong> · GIFTI</a></td>
+<td width="33%" align="center"><a href="docs/CASES.md#人脑"><img src="docs/cases/human-oblique.jpg" alt="由 fsaverage5 左右 GIFTI 曲面生成的人脑皮层"><br><strong>人脑</strong> · 曲面</a></td>
 <td width="33%" align="center"><a href="docs/CASES.md#猕猴"><img src="docs/cases/macaque-oblique.jpg" alt="由 NMT 模板重建的猕猴皮层"><br><strong>猕猴</strong> · T1</a></td>
 <td width="33%" align="center"><a href="docs/CASES.md#猫"><img src="docs/cases/cat-oblique.jpg" alt="由 CATLAS 模板重建的猫脑皮层"><br><strong>猫</strong> · T1</a></td>
 </tr>

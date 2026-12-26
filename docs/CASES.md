@@ -62,12 +62,12 @@
 
 <table>
 <tr>
-<td width="50%"><a href="../exports/catlas_demo/cat_cortex_pial_both_oblique.png"><img src="../exports/catlas_demo/cat_cortex_pial_both_oblique.png" alt="猫皮层斜视"></a></td>
-<td width="50%"><a href="../exports/catlas_demo/cat_cortex_pial_both_dorsal.png"><img src="../exports/catlas_demo/cat_cortex_pial_both_dorsal.png" alt="猫皮层顶视"></a></td>
+<td width="50%"><a href="cases/cat-oblique.jpg"><img src="cases/cat-oblique.jpg" alt="猫皮层斜视"></a></td>
+<td width="50%"><a href="cases/cat-dorsal.jpg"><img src="cases/cat-dorsal.jpg" alt="猫皮层顶视"></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="../exports/catlas_demo/cat_cortex_pial_both_side.png"><img src="../exports/catlas_demo/cat_cortex_pial_both_side.png" alt="猫皮层侧视"></a></td>
-<td width="50%"><a href="../exports/catlas_demo/cat_cortex_pial_both_macro.png"><img src="../exports/catlas_demo/cat_cortex_pial_both_macro.png" alt="猫皮层特写"></a></td>
+<td width="50%"><a href="cases/cat-side.jpg"><img src="cases/cat-side.jpg" alt="猫皮层侧视"></a></td>
+<td width="50%"><a href="cases/cat-macro.jpg"><img src="cases/cat-macro.jpg" alt="猫皮层特写"></a></td>
 </tr>
 </table>
 
@@ -75,7 +75,7 @@
 
 39.17 × 48.94 × 31.36 mm · 419,640 个三角面 · 2 个实体 · 195 层有效轮廓
 
-[原尺寸双半球](../exports/catlas_demo/cat_cortex_pial_both.stl) · [两倍融合单件](../exports/catlas_demo_x2/cat_cortex_pial_joined.stl) · [Blender 工程](../exports/catlas_demo/cat_cortex_pial_both.blend) · [新旧版对照](#猫脑版本对比)
+[原始渲染图](../README.md#直接打印猫脑) · [原尺寸双半球](../exports/catlas_demo/cat_cortex_pial_both.stl) · [两倍融合单件](../exports/catlas_demo_x2/cat_cortex_pial_joined.stl) · [Blender 工程](../exports/catlas_demo/cat_cortex_pial_both.blend) · [新旧版对照](#猫脑版本对比)
 
 ```bash
 ./run_workflow.sh demo --species cat --blender

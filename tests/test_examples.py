@@ -33,10 +33,7 @@ class PublishedCases(unittest.TestCase):
                 photos = re.findall(r'<a href="([^"]+)"><img src="\1" ', sections[title])
                 prefix = thumbnail.removeprefix("docs/").removesuffix("-oblique.jpg")
                 views = ("oblique", "dorsal", "side", "macro")
-                if prefix == "cases/cat":
-                    self.assertEqual(photos, [f"../exports/catlas_demo/cat_cortex_pial_both_{v}.png" for v in views])
-                else:
-                    self.assertEqual(photos, [f"{prefix}-{v}.jpg" for v in views])
+                self.assertEqual(photos, [f"{prefix}-{v}.jpg" for v in views])
                 for path in [ROOT / thumbnail, *(ROOT / "docs" / p for p in photos)]:
                     with Image.open(path) as image:
                         image.load()

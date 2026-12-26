@@ -3,6 +3,28 @@ repos/
 work/
 data/
 /*_*/
+# Publish only the reviewed CATLAS examples. Keep all other studies local.
+/exports/*
+!/exports/catlas_demo/
+!/exports/catlas_demo_x2/
+*.dcm
+*.dicom
+*.nii
+*.nii.gz
+*.mgz
+*.mgh
+*.pial
+*.gii
+*.gii.gz
+*.blend[0-9]*
+*.stl
+*.blend
+*.glb
+*.ply
+*.obj
+!/exports/catlas_demo/cat_*.stl
+!/exports/catlas_demo_x2/cat_*.stl
+!/exports/catlas_demo/cat_cortex_pial_both.blend
 license.txt
 fs_license.txt
 *.license
@@ -12,3 +34,5 @@ fs_license.txt
 *.log
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/

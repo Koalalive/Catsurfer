@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file: data:">
+<title>Catsurfer · 皮层模型图集</title>
+<style>
+:root{--ink:#f5eee3;--quiet:#abb9ba;--edge:#35454b;--coral:#ffb59d;--back:#0c181e;--mono:"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--back);font:15px/1.55 "PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(1440px,93%);margin:auto}header,nav,.line,footer,.controls,.file,.brand{display:flex;align-items:center}
+header,.line,footer,.file{justify-content:space-between;gap:12px}header{min-height:91px}
+.brand{gap:13px}.brand svg{color:var(--coral);width:38px;height:38px}.brand b{font:29px Georgia,serif;letter-spacing:-.9px}
+h1{font-size:15px;font-weight:450;color:var(--quiet);padding-left:18px;border-left:1px solid var(--edge);margin-left:8px;letter-spacing:2px}
+.info,.tag,small{font:12px/1.5 var(--mono);color:var(--quiet)}.tag{color:var(--coral);letter-spacing:1.3px;text-transform:uppercase}
+button,select{border:0;font:inherit;cursor:pointer;background:none;color:inherit;padding:0}button{transition:color .18s}
+a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--coral)}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
+nav{gap:clamp(18px,4vw,72px);border-block:1px solid var(--edge);overflow:auto;scrollbar-width:thin}
+nav button{display:flex;align-items:baseline;gap:8px;flex:none;color:var(--quiet);padding:16px 0;border-bottom:2px solid transparent;white-space:nowrap}
+nav button[aria-pressed=true]{color:var(--coral);border-color:currentColor}
+nav span{font:italic 15px Georgia,serif;opacity:.7}
+article{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:clamp(25px,4.5vw,88px);margin:clamp(18px,3.5vw,56px) 0}
+figure{margin:0;align-self:start;min-width:0}
+#picture{display:grid;place-items:center;background:#091318;aspect-ratio:1/.72;overflow:hidden;position:relative}
+#picture a{position:absolute;inset:0}
+#picture img{display:block;width:100%;height:100%;object-fit:contain}
+#picture:hover img{filter:brightness(1.045)}#empty{color:var(--quiet)}
+#orbit{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 40% 45%,#233843,#081217)}
+#orbit:active{cursor:grabbing}#orbit:focus-visible{outline:2px solid var(--coral);outline-offset:-2px}
+#modelTools{gap:14px;display:flex;flex-wrap:wrap;align-items:center;font-size:13px}
+#modelTools small{margin-left:auto;font-family:inherit}#modelTools button{color:var(--coral)}
+.controls button.orbitButton{font-weight:600;color:#ffe1d7}
+.controls{gap:20px;flex-wrap:wrap;padding-block:15px;font-size:13px;color:var(--quiet)}
+.controls button{padding:3px 0;border-bottom:1px solid transparent}.controls [aria-pressed=true]{color:var(--coral);border-color:currentColor}
+.controls a{margin-left:auto}.controls [hidden],#picture [hidden],[hidden]{display:none!important}
+section{align-self:center;min-width:0}.line{flex-wrap:wrap}h2{font-weight:550;font-size:clamp(32px,3.7vw,58px);line-height:1.18;letter-spacing:.04em;margin:13px 0 4px}
+#latin{margin:0 0 22px;font:italic 25px/1.25 Georgia,serif;color:var(--quiet)}
+select{font:13px var(--mono);border:1px solid var(--edge);border-radius:4px;padding:5px 10px}
+#scene{display:flex;align-items:center;justify-content:space-between;background:var(--coral);color:#291815;padding:13px 18px;font-weight:600;border-radius:4px}
+#scene:hover{background:#ffd2bc}.heading{margin-top:27px;padding-bottom:10px;border-bottom:1px solid var(--edge)}
+h3{font-size:14px;margin:0;font-weight:500}.file{border-bottom:1px solid var(--edge);padding:12px 0}
+.file strong{font-weight:500;font-size:15px}.file span{display:grid;gap:2px}.file i{font:12px var(--mono);letter-spacing:1px;color:var(--coral);white-space:nowrap}
+.file:hover i{transform:translateY(1px)}footer{border-top:1px solid var(--edge);padding:20px 0 36px;font-size:12px;color:var(--quiet);flex-wrap:wrap}
+@media(max-width:940px){article{grid-template-columns:1fr 315px;gap:22px}nav{gap:25px}nav span{display:none}#latin{font-size:21px}.heading{margin-top:18px}.file{padding-block:10px}}
+@media(max-width:760px){main{width:90%}header{min-height:72px}.brand b{font-size:24px}.brand svg{width:32px}h1{font-size:13px;padding-left:10px;margin:0}header .info{display:none}article{display:block}nav{flex-wrap:wrap;column-gap:18px;row-gap:0}nav button{padding-block:10px;font-size:14px}figure{margin:0 0 14px}.controls{padding-block:10px;gap:16px}#latin{margin-bottom:16px}footer{margin-top:30px}.tag{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+<path d="M20 4C13 1 5 13 5 22S11 42 17 40Q22 40 20 30V4ZM25 4C33 2 39 14 39 22S33 42 27 40Q23 40 25 30V4Z"/>
+<path d="M16 10Q9 16 13 23T16 35M28 10Q35 16 31 23T28 35M6 19L11 18M39 19L33 18M8 32L14 27M36 32L30 27"/>
+</svg><b>Catsurfer</b><h1>皮层模型图集</h1>
+</div><span class="info" id="count"></span>
+</header>
+<nav aria-label="切换物种"></nav>
+<article>
+<figure>
+<div id="picture">
+<a id="imageLink" target="_blank" rel="noopener"><img id="preview" alt=""></a>
+<canvas id="orbit" tabindex="0" aria-label="三维预览。拖动或用方向键旋转，滚轮、双指或加减键缩放，Home 键复位" hidden></canvas>
+<span id="empty" hidden>这组模型未生成预览</span>
+</div>
+<div id="views" class="controls"></div>
+<div id="modelTools" hidden>
+<select id="model" aria-label="选择预览部件"></select>
+<button id="reset">复位</button>
+<small>拖动旋转 · 滚轮或双指缩放 · 仅预览减面</small>
+</div>
+</figure>
+<section aria-live="polite">
+<div class="line"><span id="source" class="tag"></span><select id="variant" aria-label="选择模型和打印倍率"></select></div>
+<h2></h2><p id="latin"></p>
+<a id="scene" download><span>下载 Blender 工程</span><span>↓</span></a>
+<div class="line heading"><h3>打印文件</h3><small>尺寸 / mm</small></div>
+<div id="files"></div>
+</section>
+</article>
+<footer><span>渲染中的血管为艺术示意。打印网格不含材质或血管。请按毫米导入，切片时检查支撑。</span><span>CATSURFER　/　LOCAL</span></footer>
+</main>
+<script id="data" type="application/json"><!--MODELS--></script>
+<script>
+/*VIEWER*/
+let viewer
+const sets = JSON.parse(document.getElementById('data').textContent)
+const species = [...new Set(sets.map(s => s.species))]
+const names = new Map(Object.entries({
+  cat:['猫','Felis catus'], human:['人','Homo sapiens'], macaque:['猕猴','Macaca mulatta'],
+  dog:['狗','Canis lupus familiaris'], rabbit:['兔','Oryctolagus cuniculus'],
+  mouse:['小鼠','Mus musculus'], rat:['大鼠','Rattus norvegicus'], pig:['猪','Sus scrofa']
+}))
+const parts = new Map(Object.entries({lh:'左半球',rh:'右半球',both:'双半球 · 两件',joined:'融合皮层 · 单件',whole:'全脑外形',segment:'分割模型'}))
+const $ = id => document.getElementById(id)
+const nav = document.querySelector('nav')
+function element(tag,text) {
+  const node = document.createElement(tag)
+  node.textContent = text
+  return node
+}
+$('count').textContent = species.length + ' 个物种　/　' + sets.reduce((n,s) => n + s.files.length,0) + ' STL'
+function showSet(s) {
+  $('source').textContent = s.source
+  $('scene').hidden = !s.blend
+  if (s.blend) $('scene').href = s.blend
+  else $('scene').removeAttribute('href')
+  $('files').replaceChildren()
+  s.files.forEach(f => {
+    const a = element('a','')
+    a.className = 'file'
+    a.href = f.url
+    a.download = ''
+    const span = element('span','')
+    span.append(element('strong',parts.get(f.key) || f.key),element('small',f.size.map(x=>x.toFixed(2)).join(' × ')))
+    a.append(span,element('i','STL ↓'))
+    a.title = f.faces.toLocaleString() + ' 个三角面'
+    $('files').append(a)
+  })
+  const views = Object.entries(s.views)
+  const open = element('a','查看原图 ↗')
+  open.target = '_blank'
+  open.rel = 'noopener'
+  const controls = $('views')
+  controls.replaceChildren()
+  $('empty').textContent = '这组模型未生成预览'
+  $('empty').hidden = views.length > 0
+  $('imageLink').hidden = !views.length
+  $('orbit').hidden = $('modelTools').hidden = true
+  function tab(label,action,is3d=false) {
+    const b = element('button',label)
+    if (is3d) b.className = 'orbitButton'
+    b.onclick = () => {
+      for (const other of controls.querySelectorAll('button')) other.setAttribute('aria-pressed',String(b===other))
+      $('empty').hidden = true
+      $('imageLink').hidden = open.hidden = is3d
+      $('orbit').hidden = $('modelTools').hidden = !is3d
+      action()
+    }
+    controls.append(b)
+  }
+  views.forEach(([label,url]) => {
+    tab(label,()=>{
+      $('preview').src = $('imageLink').href = open.href = url
+      $('preview').alt = document.querySelector('h2').textContent + ' · ' + label
+    })
+  })
+  if (s.files[0].preview) {
+    const menu = $('model')
+    menu.replaceChildren(...s.files.map((f,i)=>new Option(parts.get(f.key) || f.key,i)))
+    menu.selectedIndex = Math.max(0,s.files.findIndex(f=>f.key==='both'))
+    tab('3D 旋转',()=>{
+      if (!viewer) viewer = createViewer($('orbit'))
+      if (!viewer) {
+        $('orbit').hidden = $('modelTools').hidden = true
+        $('empty').textContent = '浏览器未启用 WebGL，可用 Blender 查看模型'
+        $('empty').hidden = false
+        return
+      }
+      $('reset').onclick = viewer.reset
+      menu.onchange = () => viewer.load(s.files[menu.selectedIndex].preview)
+      menu.onchange()
+    },true)
+  }
+  controls.hidden = controls.childElementCount === 0
+  if (views.length) controls.append(open)
+  if (controls.firstChild) controls.firstChild.click()
+}
+function selectSpecies(index) {
+  const id = species[index]
+  const [title,latin] = names.get(id) || [id,'']
+  document.querySelector('h2').textContent = title + ' · 皮层'
+  $('latin').textContent = latin
+  Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+  const versions = sets.filter(s=>s.species===id)
+  $('variant').hidden = versions.length < 2
+  const mixed = new Set(versions.map(v=>v.kind)).size > 1
+  $('variant').replaceChildren(...versions.map((v,i) => {
+    const label = (mixed ? v.kind + '　' : '') + '× ' + Number(v.scale.toPrecision(4))
+    return new Option(label, i)
+  }))
+  $('variant').onchange = () => showSet(versions[$('variant').selectedIndex])
+  showSet(versions[0])
+}
+species.forEach((id,i)=>{
+  const b = element('button',names.get(id)?.[0] || id)
+  b.append(element('span',id))
+  b.onclick = () => selectSpecies(i)
+  nav.append(b)
+})
+selectSpecies(0)
+</script>
+</body>
+</html>

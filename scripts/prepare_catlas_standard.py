@@ -20,8 +20,6 @@ subject, replace cat_temp.nii.gz with a whole-head template later.
 from __future__ import annotations
 
 import argparse
-import gzip
-import shutil
 from pathlib import Path
 
 import nibabel as nib
@@ -57,7 +55,13 @@ def main() -> None:
     t1_img = nib.load(str(cat / "CatT1avg.nii"))
     t1 = t1_img.get_fdata(dtype=np.float32)
     tpm = nib.load(str(cat / "TPM.nii")).get_fdata(dtype=np.float32)
-    gm_p, wm_p, csf_p, nb_p = tpm[..., 0], tpm[..., 1], tpm[..., 2], tpm[..., 3]
+    # CATLAS distributes the TPM in voxel correspondence with CatT1avg.
+    # Preserve this alignment despite a small difference in their origins.
+    if t1.ndim != 3 or tpm.shape != (*t1.shape, 4):
+        ap.error("Expected CatT1avg and its four-channel TPM on the same voxel grid")
+    if not (np.isfinite(t1).all() and np.isfinite(tpm).all()):
+        ap.error("Non-finite CATLAS image data")
+    gm_p, wm_p, csf_p = tpm[..., 0], tpm[..., 1], tpm[..., 2]
     tissue = gm_p + wm_p + csf_p
 
     # 1. Brain mask: tissue probability > 0.5, holes filled, largest component.
@@ -104,6 +108,8 @@ def main() -> None:
     # 5. Hemisphere masks.
     left_hem = brain & (wx > 0.0)
     right_hem = brain & (wx <= 0.0)
+    if not all(m.any() for m in (left_hem, right_hem, cortex, sub_cort, non_cort)):
+        ap.error("Empty CATLAS structures. Check the template version and label alignment")
 
     # Outputs.
     std = args.standards_out
@@ -157,7 +163,7 @@ def main() -> None:
         fig, axs = plt.subplots(3, 3, figsize=(15, 11))
         slices = [(0, 75), (1, 95), (2, 44)]
         for row, (axis, idx) in enumerate(slices):
-            for ax, (arr, title) in zip(axs[row], [(t1, "T1"), (brain.astype(float), "brain_mask")]):
+            for ax, (arr, title) in zip(axs[row, :2], [(t1, "T1"), (brain, "brain_mask")], strict=True):
                 if axis == 0:
                     a = arr[idx, :, :].T
                 elif axis == 1:
@@ -192,7 +198,7 @@ def main() -> None:
         fig.tight_layout()
         fig.savefig(args.qc_dir / "cat_standard_masks.png", dpi=120)
         plt.close(fig)
-    except Exception as exc:  # pragma: no cover
+    except (ImportError, OSError, RuntimeError) as exc:  # pragma: no cover
         print(f"QC montage skipped: {exc}")
 
     (std / "readme.md").write_text(

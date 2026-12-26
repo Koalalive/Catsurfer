@@ -1,195 +1,322 @@
 {
-  "scale": 1.0,
   "units": "mm",
-  "subject_dir": "/Volumes/T7_WHY_1T_1/Catsurfer/work/run_catlas/catlas_template_T1w",
-  "surface_style": {
-    "cortex": {
-      "base": "FreeSurfer pial surface",
-      "puff_mm": 2.4,
-      "puff_cycles": 3,
-      "taubin_presmooth_iters": 0,
-      "taubin_smooth_iters": 40
-    },
-    "whole_brain": {
-      "base": "brain mask marching cubes (0.5 mm grid)",
-      "gaussian_sigma_vox": 1.4,
-      "marching_cubes_level": 0.44,
-      "taubin_smooth_iters": 14
-    },
-    "cortex_raw_stats": {
+  "scale": 1.0,
+  "species": "cat",
+  "atlas": "CATLAS",
+  "subdivision": "Blender Smooth + Catmull-Clark",
+  "puff_mm": 0,
+  "note": "Surfaces processed for display and printing. Use source data for morphometry.",
+  "cortex": {
+    "source": "scanner RAS via orig.mgz",
+    "raw_stats": {
       "lh": {
-        "vertices": 19937,
-        "faces": 39870,
+        "vertices": 19903,
+        "faces": 39802,
         "watertight": true,
         "winding_consistent": true,
+        "vertex_manifold": true,
+        "self_intersection_pairs": 18,
         "euler_number": 2,
         "components": 1,
-        "area_mm2": 5140.7,
-        "volume_mm3": 11396.72,
+        "area_mm2": 5032.75,
+        "volume_mm3": 11348.08215,
         "extents_mm": [
-          21.74,
-          29.98,
-          47.92
+          20.50963,
+          48.48722,
+          32.19223
         ],
         "bounds_mm": [
           [
-            -19.58,
-            -16.82,
-            -25.41
+            -1.15132,
+            -30.13608,
+            -13.90057
           ],
           [
-            2.16,
-            13.17,
-            22.51
+            19.35831,
+            18.35114,
+            18.29166
           ]
-        ]
+        ],
+        "dihedral_deg": {
+          "median": 14.616,
+          "p95": 74.014,
+          "p99": 143.087,
+          "max": 180.0
+        }
       },
       "rh": {
-        "vertices": 19887,
-        "faces": 39770,
+        "vertices": 19867,
+        "faces": 39730,
         "watertight": true,
         "winding_consistent": true,
+        "vertex_manifold": true,
+        "self_intersection_pairs": 16,
         "euler_number": 2,
         "components": 1,
-        "area_mm2": 5008.17,
-        "volume_mm3": 11322.85,
+        "area_mm2": 4985.8287,
+        "volume_mm3": 11273.22886,
         "extents_mm": [
-          21.21,
-          29.56,
-          49.88
+          20.41068,
+          51.16836,
+          31.92722
         ],
         "bounds_mm": [
           [
-            -2.21,
-            -16.31,
-            -27.25
+            -19.18295,
+            -30.98594,
+            -13.63762
           ],
           [
-            19.0,
-            13.25,
-            22.63
+            1.22772,
+            20.18242,
+            18.2896
           ]
-        ]
+        ],
+        "dihedral_deg": {
+          "median": 13.899,
+          "p95": 73.187,
+          "p99": 144.993,
+          "max": 180.0
+        }
       }
     },
-    "note": "Puffed/smoothed cortex is a visual and print-optimized surface, not for morphometry."
+    "taubin_presmooth": 6,
+    "grid_shape": [
+      188,
+      235,
+      164
+    ],
+    "voxel_size_mm": 0.2662141,
+    "gaussian_sigma_vox": 4.0,
+    "gaussian_sigma_mm": 1.064856,
+    "level": 0.38,
+    "relaxation_passes": 10,
+    "marching_cubes_step": 2,
+    "overlap_mm3": 340.73026,
+    "preserve_folds": true,
+    "lh": {
+      "components_kept": 1,
+      "small_shells_removed": 1,
+      "recontoured": false,
+      "foreground_mm3": 11153.63333
+    },
+    "rh": {
+      "components_kept": 1,
+      "small_shells_removed": 1,
+      "recontoured": false,
+      "foreground_mm3": 11079.01604
+    },
+    "joined": {
+      "components_kept": 1,
+      "small_shells_removed": 0,
+      "recontoured": false,
+      "foreground_mm3": 22242.21472
+    },
+    "pair_layout": "Both shells rest on Z=0. Spacing applied in XY before print scaling.",
+    "pair_translation_per_side_mm": 0.492496
+  },
+  "whole_brain": {
+    "grid_shape": [
+      161,
+      223,
+      173
+    ],
+    "voxel_size_mm": 0.3334421,
+    "gaussian_sigma_vox": 2.6,
+    "gaussian_sigma_mm": 0.866949,
+    "level": 0.48,
+    "relaxation_passes": 9,
+    "marching_cubes_step": 2,
+    "components_kept": 1,
+    "small_shells_removed": 0,
+    "recontoured": false,
+    "foreground_mm3": 25505.61065
   },
   "meshes": {
     "cat_cortex_pial_lh": {
-      "vertices": 19937,
-      "faces": 39870,
+      "vertices": 104930,
+      "faces": 209856,
       "watertight": true,
       "winding_consistent": true,
+      "vertex_manifold": true,
+      "self_intersection_pairs": 0,
       "euler_number": 2,
       "components": 1,
-      "area_mm2": 12571.05,
-      "volume_mm3": 28055.47,
+      "area_mm2": 3214.3015,
+      "volume_mm3": 10479.49151,
       "extents_mm": [
-        26.49,
-        34.34,
-        52.62
+        19.61294,
+        46.72721,
+        31.35833
       ],
       "bounds_mm": [
         [
-          -21.75,
-          -17.25,
+          -9.80647,
+          -23.36361,
           0.0
         ],
         [
-          4.74,
-          17.09,
-          52.62
+          9.80647,
+          23.36361,
+          31.35833
         ]
       ],
+      "dihedral_deg": {
+        "median": 1.306,
+        "p95": 5.098,
+        "p99": 7.493,
+        "max": 37.797
+      },
       "file": "cat_cortex_pial_lh.stl",
-      "file_size_mb": 1.99
+      "file_size_mb": 10.493
     },
     "cat_cortex_pial_rh": {
-      "vertices": 19887,
-      "faces": 39770,
+      "vertices": 104894,
+      "faces": 209784,
       "watertight": true,
       "winding_consistent": true,
+      "vertex_manifold": true,
+      "self_intersection_pairs": 0,
       "euler_number": 2,
       "components": 1,
-      "area_mm2": 12432.59,
-      "volume_mm3": 27991.24,
+      "area_mm2": 3223.5726,
+      "volume_mm3": 10417.08851,
       "extents_mm": [
-        25.94,
-        34.35,
-        54.21
+        19.48211,
+        48.93918,
+        31.13836
       ],
       "bounds_mm": [
         [
-          -4.19,
-          -17.1,
+          -9.74105,
+          -24.46959,
           0.0
         ],
         [
-          21.75,
-          17.25,
-          54.21
+          9.74105,
+          24.46959,
+          31.13836
         ]
       ],
+      "dihedral_deg": {
+        "median": 1.297,
+        "p95": 5.004,
+        "p99": 7.223,
+        "max": 32.75
+      },
       "file": "cat_cortex_pial_rh.stl",
-      "file_size_mb": 1.99
+      "file_size_mb": 10.489
     },
     "cat_cortex_pial_both": {
-      "vertices": 39824,
-      "faces": 79640,
+      "vertices": 209824,
+      "faces": 419640,
       "watertight": true,
       "winding_consistent": true,
+      "vertex_manifold": true,
+      "self_intersection_pairs": 0,
       "euler_number": 4,
       "components": 2,
-      "area_mm2": 25003.64,
-      "volume_mm3": 56046.71,
+      "area_mm2": 6437.874,
+      "volume_mm3": 20896.57945,
       "extents_mm": [
-        43.49,
-        34.49,
-        54.26
+        39.1716,
+        48.93918,
+        31.35833
       ],
       "bounds_mm": [
         [
-          -21.75,
-          -17.25,
+          -19.5858,
+          -24.46959,
           0.0
         ],
         [
-          21.75,
-          17.25,
-          54.26
+          19.5858,
+          24.46959,
+          31.35833
         ]
       ],
+      "dihedral_deg": {
+        "median": 1.301,
+        "p95": 5.05,
+        "p99": 7.371,
+        "max": 37.797
+      },
       "file": "cat_cortex_pial_both.stl",
-      "file_size_mb": 3.98
+      "file_size_mb": 20.982
     },
-    "cat_brain_whole": {
-      "vertices": 28886,
-      "faces": 57768,
+    "cat_cortex_pial_joined": {
+      "vertices": 166586,
+      "faces": 333168,
       "watertight": true,
       "winding_consistent": true,
+      "vertex_manifold": true,
+      "self_intersection_pairs": 0,
       "euler_number": 2,
       "components": 1,
-      "area_mm2": 4837.24,
-      "volume_mm3": 25895.57,
+      "area_mm2": 4872.3642,
+      "volume_mm3": 21482.74906,
       "extents_mm": [
-        39.12,
-        54.26,
-        33.02
+        38.20743,
+        49.16185,
+        31.71738
       ],
       "bounds_mm": [
         [
-          -19.56,
-          -27.13,
+          -19.10371,
+          -24.58093,
           0.0
         ],
         [
-          19.56,
-          27.13,
-          33.02
+          19.10371,
+          24.58093,
+          31.71738
         ]
       ],
+      "dihedral_deg": {
+        "median": 1.352,
+        "p95": 5.021,
+        "p99": 7.584,
+        "max": 37.795
+      },
+      "file": "cat_cortex_pial_joined.stl",
+      "file_size_mb": 16.658
+    },
+    "cat_brain_whole": {
+      "vertices": 96290,
+      "faces": 192576,
+      "watertight": true,
+      "winding_consistent": true,
+      "vertex_manifold": true,
+      "self_intersection_pairs": 0,
+      "euler_number": 2,
+      "components": 1,
+      "area_mm2": 4700.5304,
+      "volume_mm3": 25436.90842,
+      "extents_mm": [
+        38.75596,
+        53.69842,
+        32.6825
+      ],
+      "bounds_mm": [
+        [
+          -19.37798,
+          -26.84921,
+          0.0
+        ],
+        [
+          19.37798,
+          26.84921,
+          32.6825
+        ]
+      ],
+      "dihedral_deg": {
+        "median": 0.729,
+        "p95": 2.773,
+        "p99": 4.265,
+        "max": 11.449
+      },
       "file": "cat_brain_whole.stl",
-      "file_size_mb": 2.89
+      "file_size_mb": 9.629
     }
   }
 }

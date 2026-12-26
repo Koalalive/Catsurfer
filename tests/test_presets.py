@@ -19,6 +19,23 @@ from prepare_canine import canine_masks
 
 
 class AtlasTests(unittest.TestCase):
+    def test_catlas_filter_retains_its_physical_width_on_fine_grids(self):
+        for options, sigma in (([], 4), (["--resolution", "256"], 4.5),
+                               (["--resolution", "320"], 5.625),
+                               (["--resolution", "320", "--cortex-sigma", "4"], 4),
+                               (["--resolution", "320", "--no-preserve-folds"], 2.15)):
+            with self.subTest(options=options), \
+                    patch.object(sys, "argv", ["workflow", "demo", "--species", "cat", *options]), \
+                    patch("workflow.prepare_cat", return_value=(ROOT / "template", ROOT / "scan.nii")), \
+                    patch("workflow.reconstruct"), patch("workflow.export_printable.run") as export:
+                workflow.main()
+                args = export.call_args.args[0]
+                self.assertEqual(args.cortex_sigma, sigma)
+                if sigma in (4.5, 5.625):
+                    self.assertEqual(args.fallback_sigma, 4 * args.resolution / 192)
+                else:
+                    self.assertFalse(hasattr(args, "fallback_sigma"))
+
     def test_pni50_orientation_is_specific_to_the_demo_and_overridable(self):
         for extra, rotation in (([], -90), (["--rotate-x", "0"], 0)):
             with patch.object(sys, "argv", ["workflow", "demo", "--species", "pig", *extra]), \

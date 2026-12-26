@@ -98,22 +98,44 @@
       "components_kept": 1,
       "small_shells_removed": 1,
       "recontoured": false,
-      "foreground_mm3": 11153.63333
+      "foreground_mm3": 11153.63333,
+      "fullness": {
+        "applied": 1.0,
+        "max_displacement_mm": 0.933479,
+        "target_volume_mm3": 11348.08215,
+        "control_volume_before_mm3": 10514.33839,
+        "control_volume_after_mm3": 11348.10648
+      }
     },
     "rh": {
       "components_kept": 1,
       "small_shells_removed": 1,
       "recontoured": false,
-      "foreground_mm3": 11079.01604
+      "foreground_mm3": 11079.01604,
+      "fullness": {
+        "applied": 1.0,
+        "max_displacement_mm": 0.911727,
+        "target_volume_mm3": 11273.22886,
+        "control_volume_before_mm3": 10453.58542,
+        "control_volume_after_mm3": 11273.66561
+      }
     },
     "joined": {
       "components_kept": 1,
       "small_shells_removed": 0,
       "recontoured": false,
-      "foreground_mm3": 22242.21472
+      "foreground_mm3": 22242.21472,
+      "fullness": {
+        "applied": 1.0,
+        "max_displacement_mm": 0.898227,
+        "target_volume_mm3": 22280.58076,
+        "control_volume_before_mm3": 21525.96649,
+        "control_volume_after_mm3": 22283.85114
+      }
     },
+    "fullness": 1.0,
     "pair_layout": "Both shells rest on Z=0. Spacing applied in XY before print scaling.",
-    "pair_translation_per_side_mm": 0.492496
+    "pair_translation_per_side_mm": 0.75871
   },
   "whole_brain": {
     "grid_shape": [
@@ -142,30 +164,30 @@
       "self_intersection_pairs": 0,
       "euler_number": 2,
       "components": 1,
-      "area_mm2": 12857.206,
-      "volume_mm3": 83835.93205,
+      "area_mm2": 13551.4052,
+      "volume_mm3": 90363.42116,
       "extents_mm": [
-        39.22588,
-        93.45442,
-        62.71666
+        39.95765,
+        95.2742,
+        63.64833
       ],
       "bounds_mm": [
         [
-          -19.61294,
-          -46.72721,
+          -19.97882,
+          -47.6371,
           0.0
         ],
         [
-          19.61294,
-          46.72721,
-          62.71666
+          19.97882,
+          47.6371,
+          63.64833
         ]
       ],
       "dihedral_deg": {
-        "median": 1.306,
-        "p95": 5.098,
-        "p99": 7.493,
-        "max": 37.797
+        "median": 1.355,
+        "p95": 5.747,
+        "p99": 9.041,
+        "max": 43.752
       },
       "file": "cat_cortex_pial_lh.stl",
       "file_size_mb": 10.493
@@ -179,30 +201,30 @@
       "self_intersection_pairs": 0,
       "euler_number": 2,
       "components": 1,
-      "area_mm2": 12894.2905,
-      "volume_mm3": 83336.70809,
+      "area_mm2": 13612.9765,
+      "volume_mm3": 89760.10526,
       "extents_mm": [
-        38.96421,
-        97.87836,
-        62.27672
+        39.76625,
+        99.75354,
+        63.33411
       ],
       "bounds_mm": [
         [
-          -19.48211,
-          -48.93918,
+          -19.88312,
+          -49.87677,
           0.0
         ],
         [
-          19.48211,
-          48.93918,
-          62.27672
+          19.88312,
+          49.87677,
+          63.33411
         ]
       ],
       "dihedral_deg": {
-        "median": 1.297,
-        "p95": 5.004,
-        "p99": 7.223,
-        "max": 32.75
+        "median": 1.36,
+        "p95": 5.729,
+        "p99": 9.051,
+        "max": 41.48
       },
       "file": "cat_cortex_pial_rh.stl",
       "file_size_mb": 10.489
@@ -216,30 +238,30 @@
       "self_intersection_pairs": 0,
       "euler_number": 4,
       "components": 2,
-      "area_mm2": 25751.4961,
-      "volume_mm3": 167172.63564,
+      "area_mm2": 27164.3817,
+      "volume_mm3": 180123.52677,
       "extents_mm": [
-        78.34321,
-        97.87836,
-        62.71666
+        79.94567,
+        99.75354,
+        63.64833
       ],
       "bounds_mm": [
         [
-          -39.1716,
-          -48.93918,
+          -39.97284,
+          -49.87677,
           0.0
         ],
         [
-          39.1716,
-          48.93918,
-          62.71666
+          39.97284,
+          49.87677,
+          63.64833
         ]
       ],
       "dihedral_deg": {
-        "median": 1.301,
-        "p95": 5.05,
-        "p99": 7.371,
-        "max": 37.797
+        "median": 1.358,
+        "p95": 5.738,
+        "p99": 9.047,
+        "max": 43.752
       },
       "file": "cat_cortex_pial_both.stl",
       "file_size_mb": 20.982
@@ -253,30 +275,30 @@
       "self_intersection_pairs": 0,
       "euler_number": 2,
       "components": 1,
-      "area_mm2": 19489.4569,
-      "volume_mm3": 171861.99249,
+      "area_mm2": 20402.4875,
+      "volume_mm3": 177795.52467,
       "extents_mm": [
-        76.41486,
-        98.32371,
-        63.43475
+        76.90535,
+        99.73277,
+        63.22343
       ],
       "bounds_mm": [
         [
-          -38.20743,
-          -49.16185,
+          -38.45267,
+          -49.86639,
           0.0
         ],
         [
-          38.20743,
-          49.16185,
-          63.43475
+          38.45267,
+          49.86639,
+          63.22343
         ]
       ],
       "dihedral_deg": {
-        "median": 1.352,
-        "p95": 5.021,
-        "p99": 7.584,
-        "max": 37.795
+        "median": 1.491,
+        "p95": 5.979,
+        "p99": 9.733,
+        "max": 34.628
       },
       "file": "cat_cortex_pial_joined.stl",
       "file_size_mb": 16.658

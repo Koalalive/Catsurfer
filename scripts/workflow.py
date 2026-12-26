@@ -64,6 +64,12 @@ def configure_demo(args):
         args.rotate_x = -90 if args.species == "pig" else 0
     if args.join is None:
         args.join = args.species == "cat"
+    if args.species == "cat" and args.preserve_folds and args.cortex_sigma is None:
+        # On a finer CATLAS grid a fixed four-voxel filter leaves small tunnels.
+        # Keep the native smoothing width at least about 0.9 mm on this template.
+        args.cortex_sigma = max(4.0, 4.5 * (args.resolution or 192) / 256)
+        if args.resolution and args.resolution > 192:
+            args.fallback_sigma = 4.0 * args.resolution / 192
     if args.species == "pig" and args.preserve_folds:
         if args.cortex_sigma is None:
             args.cortex_sigma = 4.5 * (args.resolution or 256) / 256

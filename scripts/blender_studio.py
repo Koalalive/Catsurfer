@@ -47,13 +47,13 @@ def tissue_material(span):
     shader = nodes.get("Principled BSDF")
     shader.location = (800, 100)
     nodes.get("Material Output").location = (1160, 100)
-    shader.inputs["Subsurface Weight"].default_value = 0.28
+    shader.inputs["Subsurface Weight"].default_value = 0.35
     shader.inputs["Subsurface Radius"].default_value = (1.0, 0.42, 0.26)
-    shader.inputs["Subsurface Scale"].default_value = span * 0.021
+    shader.inputs["Subsurface Scale"].default_value = span * 0.018
     shader.inputs["IOR"].default_value = 1.38
     shader.inputs["Roughness"].default_value = 0.36
     shader.inputs["Coat Weight"].default_value = 0.24
-    shader.inputs["Coat Roughness"].default_value = 0.19
+    shader.inputs["Coat Roughness"].default_value = 0.18
 
     def node(kind, label, x, y):
         n = nodes.new("ShaderNode" + kind)
@@ -75,19 +75,19 @@ def tissue_material(span):
     ramp = node("ValToRGB", "Rose and ivory", -670, 450)
     links.new(tone, ramp.inputs["Fac"])
     ramp.color_ramp.elements[0].position = 0.19
-    ramp.color_ramp.elements[0].color = (0.39, 0.080, 0.070, 1)
+    ramp.color_ramp.elements[0].color = (0.47, 0.133, 0.099, 1)
     ramp.color_ramp.elements[1].position = 0.81
-    ramp.color_ramp.elements[1].color = (0.89, 0.57, 0.425, 1)
+    ramp.color_ramp.elements[1].color = (0.925, 0.661, 0.548, 1)
     ao = node("AmbientOcclusion", "Depth of folds", -610, 110)
     ao.samples = 8
-    ao.inputs["Distance"].default_value = span * 0.11
+    ao.inputs["Distance"].default_value = span * 0.086
     depth = node("ValToRGB", "Warm folds", -320, 110)
     links.new(ao.outputs["AO"], depth.inputs["Fac"])
-    depth.color_ramp.elements[0].color = (0.39, 0.13, 0.12, 1)
+    depth.color_ramp.elements[0].color = (0.47, 0.19, 0.157, 1)
     depth.color_ramp.elements[1].color = (1, 1, 1, 1)
     mix = node("MixRGB", "Diffuse tint", 80, 400)
     mix.blend_type = "MULTIPLY"
-    mix.inputs[0].default_value = 0.88
+    mix.inputs[0].default_value = 0.79
     links.new(ramp.outputs["Color"], mix.inputs[1])
     links.new(depth.outputs["Color"], mix.inputs[2])
     # A thin, broken contour in 3-D texture space. It has no correspondence
@@ -121,14 +121,14 @@ def tissue_material(span):
     links.new(tint.outputs[0], shader.inputs["Base Color"])
     grain = noise("Surface moisture", -60, 49, 5)
     rough = node("MapRange", "Soft highlights", -300, -200)
-    rough.inputs["To Min"].default_value = 0.18
+    rough.inputs["To Min"].default_value = 0.22
     rough.inputs["To Max"].default_value = 0.5
     links.new(grain, rough.inputs["Value"])
     links.new(rough.outputs[0], shader.inputs["Roughness"])
     texture = noise("Fine texture", -550, 195, 3.5)
     bump = node("Bump", "Microsurface", 55, -410)
-    bump.inputs["Strength"].default_value = 0.21
-    bump.inputs["Distance"].default_value = span * 0.0009
+    bump.inputs["Strength"].default_value = 0.29
+    bump.inputs["Distance"].default_value = span * 0.0012
     links.new(texture, bump.inputs["Height"])
     links.new(bump.outputs["Normal"], shader.inputs["Normal"])
     return mat
@@ -140,14 +140,14 @@ def vascular_detail(scene, cortex, span):
     surface = BVHTree.FromObject(cortex, bpy.context.evaluated_depsgraph_get())
     paths = bpy.data.curves.new("Pial tracery", "CURVE")
     paths.dimensions = "3D"
-    paths.bevel_depth = span * 0.00167
+    paths.bevel_depth = span * 0.00245
     paths.bevel_resolution = 2
     paths.use_fill_caps = True
     layer = bpy.data.objects.new("Illustrative vessels | hide for bare surface", paths)
     scene.collection.objects.link(layer)
     layer.parent = cortex
     layer["source"] = "Procedural illustration only. No angiographic measurements."
-    for name, color in (("Rose", (0.43, 0.091, 0.078, 1)), ("Wine", (0.275, 0.075, 0.09, 1))):
+    for name, color in (("Rose", (0.50, 0.138, 0.107, 1)), ("Wine", (0.27, 0.092, 0.11, 1))):
         mat = bpy.data.materials.new(name)
         mat.diffuse_color = color
         mat.use_nodes = True
@@ -159,23 +159,21 @@ def vascular_detail(scene, cortex, span):
         paths.materials.append(mat)
 
     def trace(pos, normal, direction, steps, radius, material, depth=0):
-        step = span * 0.0036
+        step = span * 0.0028
         points = []
         turn = 0.0
         side = rng.choice([-1, 1])
-        branch = rng.randint(12, 22)
+        branch = rng.randint(12, 21)
         for i in range(steps):
             r = radius * (1 - i / steps) ** 0.72
-            if not depth:
-                r *= min(1, (i + 1) / 15)
-            points.append((pos - normal * (0.37 * paths.bevel_depth * r), r))
+            points.append((pos - normal * (0.54 * paths.bevel_depth * r), r))
             if i == branch and depth < 2 and steps - i > 11:
                 fork = Quaternion(normal, side * rng.uniform(0.48, 1.05)) @ direction
-                trace(pos, normal, fork, int((steps - i) * rng.uniform(0.36, 0.83)),
-                      r * rng.uniform(0.38, 0.72), material, depth + 1)
-                branch += rng.randint(12, 26)
+                trace(pos, normal, fork, int((steps - i) * rng.uniform(0.32, 0.72)),
+                      r * rng.uniform(0.40, 0.72), material, depth + 1)
+                branch += rng.randint(14, 27)
                 side *= -1
-            turn = 0.57 * turn + rng.gauss(0, 0.094)
+            turn = 0.66 * turn + rng.gauss(0, 0.054)
             direction = Quaternion(normal, turn) @ direction
             point, axis, _, gap = surface.find_nearest(pos + step * direction)
             # Terminate at sharp folds. Never jump across the medial gap.
@@ -188,15 +186,26 @@ def vascular_detail(scene, cortex, span):
         spline = paths.splines.new("POLY")
         spline.material_index = material
         spline.points.add(len(points) - 1)
-        for control, (p, r) in zip(spline.points, points, strict=True):
+        for index, (control, (p, r)) in enumerate(zip(spline.points, points, strict=True)):
             control.co = (*p, 1.0)
-            control.radius = r
+            # Taper even if the trace ended early at a fold.
+            control.radius = r * min(1, (len(points) - index) / 6)
 
-    for _ in range(53):
+    def seed():
         face = rng.choice(cortex.data.polygons)
-        n = face.normal
+        p, n = face.center, face.normal
         tangent = Quaternion(n, rng.random() * math.tau) @ n.orthogonal().normalized()
-        trace(face.center, n, tangent, rng.randint(57, 104), rng.uniform(0.5, 1.0), int(rng.random() < 0.28))
+        # Favor shallow valleys as the roots of the illustrative branches.
+        across = n.cross(tangent) * (0.021 * span)
+        curvature = sum((surface.find_nearest(p + d)[0] - p).dot(n) for d in (across, -across))
+        return curvature, p, n, tangent
+
+    for _ in range(25):
+        _, point, normal, tangent = max((seed() for _ in range(4)), key=lambda item: item[0])
+        radius = rng.uniform(0.6, 1.04)
+        kind = int(rng.random() < 0.29)
+        for direction in (tangent, -tangent):
+            trace(point, normal, direction, rng.randint(68, 136), radius, kind)
 
 
 def area(scene, name, position, target, span, power, size, color):
@@ -272,18 +281,21 @@ def studio(args):
     obj["geometry"] = "Validated STL in mm. Material texture is illustrative."
     if args.vessels:
         vascular_detail(scene, obj, span)
+    azimuth = math.radians(args.azimuth)
+    x, y = math.cos(azimuth), math.sin(azimuth)
     cams = {
-        "oblique": camera(scene, obj, "01   Three quarter", (-1.0, 0.53, 1.42), span),
+        "oblique": camera(scene, obj, "01   Three quarter", (x, y, 0.83), span),
         "dorsal": camera(scene, obj, "02   Superior", (0, -0.0001, 1), span),
         "side": camera(scene, obj, "03   Lateral", (-1, 0, 0.21), span),
-        "macro": camera(scene, obj, "04   Detail", (-0.72, 0.38, 1.12), span, zoom=1.74),
+        "macro": camera(scene, obj, "04   Detail", (x, y, 1.12), span, zoom=1.74),
     }
     views = list(dict.fromkeys(args.view))
     scene.camera = cams[views[0]]
-    area(scene, "Key | large softbox", (-0.95, -0.98, 1.6), target, span, 39, 1.1, (1, 0.90, 0.85))
-    area(scene, "Fill | cool", (-0.13, 1.38, 0.95), target, span, 9, 1.05, (0.62, 0.81, 1))
-    area(scene, "Rim | copper", (0.92, 0.45, 0.61), target, span, 28, 0.41, (1, 0.55, 0.46))
-    area(scene, "Edge | blue", (0.98, -0.72, 0.55), target, span, 23, 0.63, (0.46, 0.80, 1.0))
+    area(scene, "Key | large softbox", (-0.83, -1.02, 1.53), target, span, 33, 1.04, (1, 0.95, 0.91))
+    area(scene, "Fill | cool", (-0.41, 1.32, 1.01), target, span, 12, 1.31, (0.73, 0.86, 1))
+    area(scene, "Rim | copper", (0.94, 0.49, 0.7), target, span, 29, 0.54, (1, 0.55, 0.43))
+    area(scene, "Edge | blue", (0.95, -0.82, 0.71), target, span, 21, 0.59, (0.50, 0.80, 1.0))
+    area(scene, "Bounce | low", (-1.52, 0.12, 0.04), target, span, 3.1, 1.8, (1, 0.79, 0.72))
     bottom = min(p[2] for p in obj.bound_box)
     bpy.ops.mesh.primitive_plane_add(size=span * 70, location=(target.x, target.y, bottom - 0.002 * span))
     floor = bpy.context.object
@@ -333,6 +345,8 @@ def main():
     render.add_argument("--out-dir", type=Path, required=True)
     render.add_argument("--width", type=int, default=1920)
     render.add_argument("--samples", type=int, default=64)
+    render.add_argument("--azimuth", type=float, default=144,
+                        help="oblique and macro camera direction in degrees from +X towards +Y")
     render.add_argument("--view", nargs="+", choices=("oblique", "dorsal", "side", "macro"),
                         default=["oblique"], help="render one or more views, starting with the saved camera")
     render.add_argument("--render-only", action="store_true")
@@ -343,6 +357,8 @@ def main():
     else:
         if not 128 <= args.width <= 8192 or not 1 <= args.samples <= 4096:
             parser.error("Use 128–8192 pixels and 1–4096 samples")
+        if not math.isfinite(args.azimuth):
+            parser.error("--azimuth must be a finite angle")
         studio(args)
 
 

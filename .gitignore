@@ -25,6 +25,13 @@ data/
 !/exports/catlas_demo/cat_*.stl
 !/exports/catlas_demo_x2/cat_*.stl
 !/exports/catlas_demo/cat_cortex_pial_both.blend
+!/exports/detail/
+/exports/detail/*
+!/exports/detail/cat/
+/exports/detail/cat/*
+!/exports/detail/cat/cat_cortex_pial_both.blend
+!/exports/detail/cat/cat_cortex_pial_joined.stl
+!/exports/detail/cat/joined.json
 license.txt
 fs_license.txt
 *.license

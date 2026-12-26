@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import argparse
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
 import trimesh
 from finish import add_common, finish, print_info, sampling_info, validate_options
+from fullness import restore_fullness
 from mesh_core import (
     Grid,
     display_pair,
@@ -54,6 +56,9 @@ def add_export_options(ap):
     ap.add_argument("--cortex-smooth", type=int, default=10)
     ap.add_argument("--preserve-folds", action=argparse.BooleanOptionalAction, default=False,
                     help="use the input pial surface area to preserve narrow sulci while smoothing")
+    ap.add_argument("--fullness", type=nonnegative, metavar="0..1",
+                    help="recover shape from the pial surfaces after smoothing "
+                         "(default 1 with --preserve-folds and no --puff-mm, 0 otherwise)")
     ap.add_argument("--cortex-sigma", type=nonnegative)
     ap.add_argument("--cortex-level", type=float)
     ap.add_argument("--whole-sigma", type=nonnegative, default=2.6)
@@ -73,6 +78,12 @@ def validate_export(args):
         args.cortex_level = 0.38 if args.preserve_folds else 0.53
     if args.preserve_folds and (args.left_mask or args.cortex_sigma == 0 or args.cortex_level >= 0.85):
         raise ValueError("--preserve-folds requires surfaces, positive smoothing sigma and level below 0.85")
+    if args.fullness is None:
+        args.fullness = 1.0 if args.preserve_folds and not args.puff_mm else 0.0
+    if not 0 <= args.fullness <= 1:
+        raise ValueError("--fullness must be between 0 and 1")
+    if args.fullness and (not args.preserve_folds or args.puff_mm):
+        raise ValueError("--fullness requires --preserve-folds and --puff-mm 0")
     validate_options(args, [args.cortex_level, args.whole_level],
                      [args.cortex_presmooth, args.cortex_smooth, args.whole_smooth])
 
@@ -95,8 +106,6 @@ def read_pair(args):
         if mesh.body_count != 1:
             raise ValueError(f"{hemi}: expected a single closed hemisphere")
         raw[hemi] = stats(mesh)
-        if args.cortex_presmooth:
-            trimesh.smoothing.filter_taubin(mesh, lamb=0.5, nu=0.5, iterations=args.cortex_presmooth)
         sources.append(mesh)
         frames.append(frame)
     if frames[0] != frames[1]:
@@ -138,6 +147,12 @@ def join_cortex(mask, grid, args, parts, density, seam):
 
 def cortex(args):
     sources, info = read_pair(args)
+    references = sources
+    if not args.left_mask and args.cortex_presmooth:
+        if args.fullness:
+            sources = [s.copy() for s in references]
+        for mesh in sources:
+            trimesh.smoothing.filter_taubin(mesh, lamb=0.5, nu=0.5, iterations=args.cortex_presmooth)
     sigma = args.cortex_sigma
     grid = Grid.covering(sources, args.resolution, sigma, args.puff_mm)
     left, right = (grid.sample(s) for s in sources)
@@ -151,6 +166,8 @@ def cortex(args):
         density = surface_density(source, grid, sigma) if args.preserve_folds else None
         parts[key], info[key] = mesh_from_volume(
             voxels, grid, sigma, args.cortex_level, args.cortex_smooth, args.puff_mm, density=density)
+        if args.preserve_folds and source.euler_number == 2 and parts[key].euler_number < 2:
+            info[key]["extra_tunnels"] = int((2 - parts[key].euler_number) // 2)
         if args.join and density is not None:
             if combined is None:
                 combined = density
@@ -163,14 +180,44 @@ def cortex(args):
                 combined += density
     if args.join:
         parts["joined"], info["joined"] = join_cortex(left | right, grid, args, parts, combined, seam)
+    if args.preserve_folds:
+        info["fullness"] = args.fullness
+    if args.fullness:
+        for key, reference in zip(("lh", "rh"), references, strict=True):
+            parts[key], info[key]["fullness"] = restore_fullness(
+                parts[key], reference, grid.pitch, args.fullness)
+        if args.join:
+            parts["joined"], info["joined"]["fullness"] = restore_fullness(
+                parts["joined"], trimesh.util.concatenate(references), grid.pitch,
+                args.fullness, info["overlap_mm3"])
     return parts, info, grid.pitch
+
+
+def printable_cortex(args):
+    """Retry a fine template grid at its baseline physical filter width when needed."""
+    pieces, details, pitch = cortex(args)
+    fallback = getattr(args, "fallback_sigma", None)
+    if fallback and any("extra_tunnels" in details[k] for k in ("lh", "rh")):
+        retry = argparse.Namespace(**vars(args))
+        retry.cortex_sigma = fallback
+        pieces, details, pitch = cortex(retry)
+        details["tunnel_retry_from_sigma_vox"] = args.cortex_sigma
+    for key in pieces:
+        if "extra_tunnels" in details[key]:
+            print(f"Warning: {key} gained a tunnel during sampling. Check the folds, increase "
+                  "--cortex-sigma or lower --resolution.", file=sys.stderr)
+        fit = details[key].get("fullness")
+        if fit and fit["applied"] < details["fullness"]:
+            print(f"Warning: {key} failed the geometry checks at the requested fullness "
+                  f"{details['fullness']:g}. Applied {fit['applied']:g} instead.", file=sys.stderr)
+    return pieces, details, pitch
 
 
 def run(args):
     validate_export(args)
     if args.brain_mask and not args.skip_whole_brain and not args.brain_mask.is_file():
         raise ValueError("Requested brain mask is missing")
-    pieces, details, pitch = cortex(args)
+    pieces, details, pitch = printable_cortex(args)
     metadata = {**print_info(args), "cortex": details}
     if args.brain_mask and not args.skip_whole_brain:
         mask = load_mask(args.brain_mask)

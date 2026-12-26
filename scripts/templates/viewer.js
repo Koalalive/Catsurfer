@@ -1,4 +1,4 @@
-// Only embedded by catalog --interactive. The source STLs stay on disk.
+// Both interactive pages use the same camera and display-only geometry.
 function createViewer(canvas) {
   const gl = canvas.getContext('webgl', {antialias:true})
   if (!gl) return null
@@ -44,16 +44,14 @@ function createViewer(canvas) {
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
   gl.useProgram(program)
   gl.enable(gl.DEPTH_TEST)
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer())
-  for (const [name,size,type,offset] of [['point',3,gl.SHORT,0],['light',4,gl.BYTE,6]]) {
-    const index = gl.getAttribLocation(program,name)
-    gl.vertexAttribPointer(index,size,type,true,10,offset)
-    gl.enableVertexAttribArray(index)
-  }
+  const point = gl.getAttribLocation(program,'point')
+  const light = gl.getAttribLocation(program,'light')
+  gl.enableVertexAttribArray(point)
+  gl.enableVertexAttribArray(light)
   const rotation = gl.getUniformLocation(program,'rotation')
   const scale = gl.getUniformLocation(program,'scale')
-  let yaw, pitch, zoom, count, fit, pending = false
+  let yaw, pitch, zoom, pending = false, split = 0.5
+  const models = []
   function basis() {
     const a = Math.cos(yaw), b = Math.sin(yaw)
     const c = Math.cos(pitch), d = Math.sin(pitch)
@@ -61,7 +59,7 @@ function createViewer(canvas) {
   }
   function draw() {
     pending = false
-    if (canvas.hidden || !count) return
+    if (canvas.hidden || !models.length) return
     const density = Math.min(devicePixelRatio,2)
     const w = Math.round(canvas.clientWidth*density)
     const h = Math.round(canvas.clientHeight*density)
@@ -72,9 +70,20 @@ function createViewer(canvas) {
     }
     gl.viewport(0,0,w,h)
     gl.uniformMatrix3fv(rotation,false,basis())
-    gl.uniform2f(scale,zoom*fit*h/w,zoom*fit)
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
-    gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)
+    // Clip only the fragments, preserving a single projection across the cut.
+    const cut = Math.round(w*split)
+    if (models.length === 2) gl.enable(gl.SCISSOR_TEST)
+    models.forEach(({vertices,faces,fit,count},i)=>{
+      if (models.length === 2) gl.scissor(i ? cut : 0,0,i ? w-cut : cut,h)
+      gl.bindBuffer(gl.ARRAY_BUFFER,vertices)
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,faces)
+      gl.vertexAttribPointer(point,3,gl.SHORT,true,10,0)
+      gl.vertexAttribPointer(light,4,gl.BYTE,true,10,6)
+      gl.uniform2f(scale,zoom*fit*h/w,zoom*fit)
+      gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)
+    })
+    if (models.length === 2) gl.disable(gl.SCISSOR_TEST)
   }
   function redraw() {
     zoom = Math.min(4,Math.max(0.4,zoom))
@@ -88,13 +97,21 @@ function createViewer(canvas) {
     zoom = 1
     redraw()
   }
-  function load(mesh) {
+  function upload(mesh,index) {
+    const model = models[index] ||= {vertices:gl.createBuffer(),faces:gl.createBuffer()}
+    if (model.mesh === mesh) return
+    model.mesh = mesh
     const data = Uint8Array.from(atob(mesh.bytes),ch=>ch.charCodeAt(0))
     const offset = mesh.vertices*10
+    gl.bindBuffer(gl.ARRAY_BUFFER,model.vertices)
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,model.faces)
     gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,offset),gl.STATIC_DRAW)
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,data.subarray(offset),gl.STATIC_DRAW)
-    count = (data.byteLength-offset)/2
-    reset()
+    model.count = (data.byteLength-offset)/2
+    if (mesh.relative_span) {
+      model.fit = 0.96*mesh.relative_span
+      return
+    }
     const points = new Int16Array(data.buffer,0,mesh.vertices*5)
     const axes = basis()
     let extent = 0
@@ -103,7 +120,18 @@ function createViewer(canvas) {
       extent = Math.max(extent,0.72*Math.abs(axes[0]*x+axes[3]*y),
                         Math.abs(axes[1]*x+axes[4]*y+axes[7]*z))
     }
-    fit = 0.87*32767/extent
+    model.fit = 0.87*32767/extent
+  }
+  function load(mesh,keepView=false,second=null) {
+    if (!keepView || !mesh.relative_span) reset()
+    upload(mesh,0)
+    if (second) upload(second,1)
+    else if (models.length === 2) {
+      const old = models.pop()
+      gl.deleteBuffer(old.vertices)
+      gl.deleteBuffer(old.faces)
+    }
+    redraw()
   }
   const touches = new Map()
   const distance = () => {
@@ -149,5 +177,5 @@ function createViewer(canvas) {
   }
   canvas.ondblclick = reset
   new ResizeObserver(redraw).observe(canvas)
-  return {load,reset}
+  return {load,reset,setSplit(value){ split = value; redraw() }}
 }

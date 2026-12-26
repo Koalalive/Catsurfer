@@ -36,7 +36,7 @@ figure{margin:0;align-self:start;min-width:0}
 .controls a{margin-left:auto}.controls [hidden],#picture [hidden],[hidden]{display:none!important}
 section{align-self:center;min-width:0}.line{flex-wrap:wrap}h2{font-weight:550;font-size:clamp(32px,3.7vw,58px);line-height:1.18;letter-spacing:.04em;margin:13px 0 4px}
 #latin{margin:0 0 22px;font:italic 25px/1.25 Georgia,serif;color:var(--quiet)}
-select{font:13px var(--mono);border:1px solid var(--edge);border-radius:4px;padding:5px 10px}
+select{max-width:100%;font:13px var(--mono);border:1px solid var(--edge);border-radius:4px;padding:5px 10px}
 #scene{display:flex;align-items:center;justify-content:space-between;background:var(--coral);color:#291815;padding:13px 18px;font-weight:600;border-radius:4px}
 #scene:hover{background:#ffd2bc}.heading{margin-top:27px;padding-bottom:10px;border-bottom:1px solid var(--edge)}
 h3{font-size:14px;margin:0;font-weight:500}.file{border-bottom:1px solid var(--edge);padding:12px 0}
@@ -68,7 +68,7 @@ h3{font-size:14px;margin:0;font-weight:500}.file{border-bottom:1px solid var(--e
 <div id="modelTools" hidden>
 <select id="model" aria-label="选择预览部件"></select>
 <button id="reset">复位</button>
-<small>拖动旋转 · 滚轮或双指缩放 · 仅预览减面</small>
+<small></small>
 </div>
 </figure>
 <section aria-live="polite">
@@ -87,11 +87,7 @@ h3{font-size:14px;margin:0;font-weight:500}.file{border-bottom:1px solid var(--e
 let viewer
 const sets = JSON.parse(document.getElementById('data').textContent)
 const species = [...new Set(sets.map(s => s.species))]
-const names = new Map(Object.entries({
-  cat:['猫','Felis catus'], human:['人','Homo sapiens'], macaque:['猕猴','Macaca mulatta'],
-  dog:['狗','Canis lupus familiaris'], rabbit:['兔','Oryctolagus cuniculus'],
-  mouse:['小鼠','Mus musculus'], rat:['大鼠','Rattus norvegicus'], pig:['猪','Sus scrofa']
-}))
+/*NAMES*/
 const parts = new Map(Object.entries({lh:'左半球',rh:'右半球',both:'双半球 · 两件',joined:'融合皮层 · 单件',whole:'全脑外形',segment:'分割模型'}))
 const $ = id => document.getElementById(id)
 const nav = document.querySelector('nav')
@@ -101,7 +97,7 @@ function element(tag,text) {
   return node
 }
 $('count').textContent = species.length + ' 个物种　/　' + sets.reduce((n,s) => n + s.files.length,0) + ' STL'
-function showSet(s) {
+function showSet(s,previousPart=null) {
   $('source').textContent = s.source
   $('scene').hidden = !s.blend
   if (s.blend) $('scene').href = s.blend
@@ -149,7 +145,11 @@ function showSet(s) {
   if (s.files[0].preview) {
     const menu = $('model')
     menu.replaceChildren(...s.files.map((f,i)=>new Option(parts.get(f.key) || f.key,i)))
-    menu.selectedIndex = Math.max(0,s.files.findIndex(f=>f.key==='both'))
+    const match = s.files.findIndex(f=>f.key===previousPart)
+    let keepView = match >= 0
+    menu.selectedIndex = keepView ? match : Math.max(0,s.files.findIndex(f=>f.key==='both'))
+    document.querySelector('#modelTools small').textContent = s.compare
+      ? '同部件等比例对照 · 仅预览减面' : '拖动旋转 · 滚轮或双指缩放 · 仅预览减面'
     tab('3D 旋转',()=>{
       if (!viewer) viewer = createViewer($('orbit'))
       if (!viewer) {
@@ -159,13 +159,18 @@ function showSet(s) {
         return
       }
       $('reset').onclick = viewer.reset
-      menu.onchange = () => viewer.load(s.files[menu.selectedIndex].preview)
+      menu.onchange = () => {
+        viewer.load(s.files[menu.selectedIndex].preview,keepView)
+        keepView = false
+      }
       menu.onchange()
     },true)
   }
   controls.hidden = controls.childElementCount === 0
   if (views.length) controls.append(open)
-  if (controls.firstChild) controls.firstChild.click()
+  const orbit = previousPart && controls.querySelector('.orbitButton')
+  if (orbit) orbit.click()
+  else if (controls.firstChild) controls.firstChild.click()
 }
 function selectSpecies(index) {
   const id = species[index]
@@ -177,11 +182,20 @@ function selectSpecies(index) {
   $('variant').hidden = versions.length < 2
   const mixed = new Set(versions.map(v=>v.kind)).size > 1
   $('variant').replaceChildren(...versions.map((v,i) => {
-    const label = (mixed ? v.kind + '　' : '') + '× ' + Number(v.scale.toPrecision(4))
-    return new Option(label, i)
+    const label = mixed ? [v.kind] : []
+    if (v.compare?.includes('fullness')) label.push('恢复强度 ' + v.fullness)
+    if (v.compare?.includes('pitch_mm') && v.pitch_mm) label.push('采样间距 ' + v.pitch_mm.toFixed(3) + ' mm')
+    label.push('× ' + Number(v.scale.toPrecision(4)))
+    return new Option(label.join('　'), i)
   }))
-  $('variant').onchange = () => showSet(versions[$('variant').selectedIndex])
-  showSet(versions[0])
+  let current = versions[0]
+  $('variant').onchange = () => {
+    const next = versions[$('variant').selectedIndex]
+    const keep = current.compare && next.compare && current.source === next.source && !$('orbit').hidden
+    showSet(next,keep ? current.files[$('model').selectedIndex].key : null)
+    current = next
+  }
+  showSet(current)
 }
 species.forEach((id,i)=>{
   const b = element('button',names.get(id)?.[0] || id)

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Catsurfer · 脑回轮廓对照</title>
+<style>
+:root {
+  --ink:#f4eee6; --quiet:#a9b9be; --edge:#33444a; --peach:#ffb69c;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+* {box-sizing:border-box}
+body {margin:0; background:#0c181e; color:var(--ink); font:15px/1.65 "PingFang SC","Microsoft YaHei",sans-serif}
+main {max-width:1490px; margin:auto; padding:0 clamp(18px,4vw,68px) 28px}
+header,.brand,nav,.modes,footer,.phase {display:flex; align-items:center}
+header,footer,.phase {justify-content:space-between; gap:1em}
+header {min-height:88px}
+.brand {gap:13px; font:29px Georgia,serif; letter-spacing:-.9px}
+.brand svg {width:37px; color:var(--peach)}
+h1 {margin:0 0 0 7px; padding-left:18px; border-left:1px solid var(--edge); font:450 15px/1.5 "PingFang SC",sans-serif; color:var(--quiet); letter-spacing:2px}
+#count,.atlas {font:13px/1.5 var(--mono); color:var(--quiet); letter-spacing:1px}
+button {cursor:pointer; font:inherit; background:none; color:var(--quiet); border:none; padding:0}
+a {text-decoration:none; color:var(--ink)}
+a:hover,button:hover,button[aria-pressed="true"] {color:var(--peach)}
+a:focus-visible,button:focus-visible {outline:2px solid var(--peach); outline-offset:4px}
+nav {border-block:1px solid var(--edge); gap:clamp(25px,5vw,78px)}
+nav button {padding:15px 0 13px; border-bottom:2px solid transparent; font-size:16px; white-space:nowrap}
+nav button[aria-pressed="true"] {border-color:currentColor}
+article {padding:clamp(24px,4vh,56px) 0; display:grid; grid-template-columns:minmax(0,1fr) minmax(322px,29%); gap:clamp(32px,4vw,70px); align-items:center}
+figure {margin:0; min-width:0}
+#frame {--split:50%; aspect-ratio:1680/1210; width:100%; overflow:hidden; position:relative; background:#071520; isolation:isolate}
+#frame:focus-within {outline:2px solid var(--peach); outline-offset:3px}
+#frame img {display:block; position:absolute; inset:0; width:100%; height:100%; user-select:none; pointer-events:none}
+#before {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.phase {position:absolute; inset:0 0 auto; color:var(--ink); font-size:13px; padding:14px 18px; pointer-events:none}
+.phase span {background:#0a151de3; border-radius:4px; padding:3px 8px}
+.phase span:last-child {color:var(--peach)}
+.bar {position:absolute; top:0; bottom:0; left:var(--split); width:2px; transform:translateX(-50%); background:#fff6ecdd; box-shadow:0 0 12px #14242555}
+.bar svg {display:block; width:42px; color:#17222a; margin-left:1px; position:absolute; top:50%; transform:translate(-50%,-50%); filter:drop-shadow(0 3px 8px #14242555)}
+#slider {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y}
+#frame[data-mode="0"] .phase span:first-child,#frame[data-mode="100"] .phase span:last-child,
+#frame[data-mode="0"] .bar,#frame[data-mode="100"] .bar {visibility:hidden}
+figcaption {display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:16px; font-size:13px; color:var(--quiet)}
+.modes {gap:16px; flex-shrink:0}
+.modes button {min-height:32px}
+h2 {font-size:clamp(28px,2.6vw,40px); line-height:1.2; font-weight:540; letter-spacing:1px; margin:8px 0 24px}
+.metric {padding-top:20px; border-top:1px solid var(--edge); color:var(--quiet); font-size:14px}
+strong {display:block; color:var(--peach); font:clamp(48px,4.8vw,78px)/1.1 Georgia,serif; letter-spacing:-2px}
+table {border-spacing:0; width:100%; font-size:14px; margin:20px 0}
+td,th {text-align:right; border-bottom:1px solid var(--edge); padding:10px 0; font-weight:400}
+th {text-align:left}
+thead th {font-size:13px; color:var(--quiet)}
+thead th+th {text-align:right}
+td {font:14px var(--mono)}
+td:last-child,thead th:last-child {color:var(--peach)}
+p {font-size:14px; color:var(--quiet); margin:10px 0}
+.renders {display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:18px}
+.renders a {padding-bottom:2px; border-bottom:1px solid var(--peach)}
+footer {flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--edge); color:var(--quiet); font-size:13px}
+footer a {white-space:nowrap}
+@media(max-width:920px){
+  main {max-width:780px}
+  article {grid-template-columns:1fr; gap:28px}
+  h2 {font-size:30px; margin-bottom:16px}
+  .metric {display:flex; gap:18px; align-items:center; padding-top:12px}
+  strong {font-size:44px}
+  table {margin-top:12px}
+}
+@media(max-width:580px){
+  header {min-height:72px}
+  .brand {font-size:24px; gap:8px}
+  .brand svg {width:29px}
+  h1 {font-size:13px; padding-left:12px; margin-left:4px; letter-spacing:1px}
+  #count {display:none}
+  nav {justify-content:space-between; gap:6px}
+  nav button {font-size:15px; padding:12px 0 10px}
+  figcaption {display:grid; justify-content:center; gap:6px; text-align:center; margin-top:12px}
+  .modes {justify-content:center; gap:28px}
+  .phase {padding:6px; font-size:11px}
+  .bar svg {width:34px}
+  article {gap:22px; padding-block:20px}
+  table {font-size:13px}
+  footer {gap:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+      <path d="M20 4C13 1 5 13 5 22S11 42 17 40Q22 40 20 30V4ZM25 4C33 2 39 14 39 22S33 42 27 40Q23 40 25 30V4Z"/>
+      <path d="M16 10Q9 16 13 23T16 35M28 10Q35 16 31 23T28 35M6 19L11 18M39 19L33 18M8 32L14 27M36 32L30 27"/>
+    </svg>
+    Catsurfer<h1>脑回轮廓对照</h1>
+  </div>
+  <span id="count"></span>
+</header>
+<nav aria-label="选择物种"></nav>
+<article>
+  <figure>
+    <div id="frame">
+      <img id="after" alt="恢复后的双半球">
+      <img id="before" alt="恢复前的双半球">
+      <div class="phase" aria-hidden="true"><span>恢复前</span><span>恢复后</span></div>
+      <div class="bar" aria-hidden="true">
+        <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#fff6ec"/>
+          <path d="M18 16l-6 6 6 6m8-12 6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+        </svg>
+      </div>
+      <input id="slider" type="range" min="0" max="100" value="50" aria-label="恢复前图像所占比例" aria-describedby="hint">
+    </div>
+    <figcaption>
+      <div class="modes">
+        <button data-value="100">只看恢复前</button><button data-value="50">对照</button><button data-value="0">只看恢复后</button>
+      </div>
+      <span id="hint">拖动分界线或使用左右方向键</span>
+    </figcaption>
+  </figure>
+  <section aria-live="polite" aria-atomic="true">
+    <div id="atlas" class="atlas"></div>
+    <h2 id="title"></h2>
+    <div class="metric">与原始曲面的平均距离减少<strong id="reduction"></strong></div>
+    <table aria-label="相同输入曲面的两版实测数据">
+      <thead><tr><th>测量项</th><th>恢复前</th><th>恢复后</th></tr></thead>
+      <tbody>
+        <tr><th>双向距离 (mm)</th><td></td><td></td></tr>
+        <tr><th>体积偏差</th><td></td><td></td></tr>
+        <tr><th>相邻面夹角 P95</th><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p>两版采用相同的采样分辨率、机位、毫米比例和哑光材质。恢复后的模型按原始皮层曲面补回了平滑时收窄的脑回，局部相邻面夹角也会增大。</p>
+    <div class="renders">
+      <a id="beauty">组织材质渲染 ↗</a>
+      <a id="fine" hidden>精细版特写 ↗</a>
+    </div>
+  </section>
+</article>
+<footer>
+  <span>已扣除打印缩放。体积以输入曲面的估算值为基准，仅供建模对照。</span>
+  <a href="surface_fit.csv" download>下载左右半球测量表 ↓</a>
+</footer>
+<noscript>请启用 JavaScript 或在 CASES.md 中查看并排对照图。</noscript>
+</main>
+<script type="application/json" id="fit-data">
+[
+  {"id":"cat","name":"猫脑","atlas":"CATLAS","before":[0.4154741,-7.624366,5.05],"after":[0.3011043,-0.468011,5.738]},
+  {"id":"human","name":"人脑","atlas":"fsaverage5","before":[0.9633379,-1.962864,5.662],"after":[0.4980436,-0.273706,7.32]},
+  {"id":"macaque","name":"猕猴脑","atlas":"NMT 1.2","before":[0.4278074,-6.183556,5.712],"after":[0.2134095,-0.414511,7.061]},
+  {"id":"dog-t1","name":"犬脑","atlas":"Cornell v2 · T1","before":[0.3814483,-2.745708,5.386],"after":[0.2545765,-0.23673,6.441]},
+  {"id":"pig","name":"猪脑","atlas":"PNI50","before":[0.7889797,-8.594518,4.802],"after":[0.5833618,-0.454042,5.908]}
+]
+</script>
+<script>
+const samples = JSON.parse(document.getElementById('fit-data').textContent);
+const get = id => document.getElementById(id);
+const slider = get('slider');
+const modes = document.querySelectorAll('.modes button');
+const nav = document.querySelector('nav');
+function split(value) {
+  slider.value = value;
+  get('frame').style.setProperty('--split', value + '%');
+  get('frame').dataset.mode = value;
+  slider.setAttribute('aria-valuetext', '恢复前 ' + value + '%，恢复后 ' + (100 - value) + '%');
+  modes.forEach(button => button.setAttribute('aria-pressed',
+    button.dataset.value === String(value) || (button.dataset.value === '50' && value > 0 && value < 100)));
+}
+function select(index) {
+  const sample = samples[index];
+  const { id, name, atlas, before, after } = sample;
+  Array.from(nav.children).forEach((button, n) => button.setAttribute('aria-pressed', n === index));
+  get('count').textContent = '0' + (index + 1) + ' / 0' + samples.length;
+  get('title').textContent = name;
+  get('atlas').textContent = atlas;
+  get('beauty').href = 'cases/' + id + '-oblique.jpg';
+  const fine = get('fine');
+  fine.hidden = id !== 'human' && id !== 'cat';
+  if (fine.hidden) fine.removeAttribute('href');
+  else fine.href = 'cases/' + id + '-fine-macro.jpg';
+  get('reduction').textContent = ((1 - after[0] / before[0]) * 100).toFixed(1) + '%';
+  for (const phase of ['before', 'after']) {
+    const image = get(phase);
+    image.src = 'cases/' + id + '-' + phase + '.jpg';
+    image.alt = name + (phase === 'before' ? '恢复前' : '恢复后') + '的双半球';
+  }
+  const suffix = ['', '%', '°'];
+  document.querySelectorAll('tbody tr').forEach((row, i) => {
+    [before, after].forEach((values, col) => {
+      row.cells[col + 1].textContent = values[i].toFixed(i === 0 ? 3 : 2) + suffix[i];
+    });
+  });
+  split(50);
+}
+samples.forEach((sample, index) => {
+  const button = document.createElement('button');
+  button.textContent = sample.name;
+  button.addEventListener('click', () => select(index));
+  nav.appendChild(button);
+});
+slider.addEventListener('input', () => split(Number(slider.value)));
+modes.forEach(button => button.addEventListener('click', () => split(Number(button.dataset.value))));
+select(0);
+</script>
+</body>
+</html>

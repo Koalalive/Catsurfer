@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Catsurfer · 脑回轮廓 3D 对照</title>
+<style>
+:root{--paper:#fff3e7;--muted:#a8b9be;--rule:#33474e;--rose:#ffb095;--mint:#9ddbd3;--mono:Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#0b171d;color:var(--paper);font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(92%,1420px);margin:auto}
+header,nav,.tools,.modes,footer,.control,.brand{display:flex;align-items:center;gap:20px}
+header,.tools,footer,.control{justify-content:space-between}
+header{min-height:88px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.brand{gap:13px}.brand b{font:29px Georgia,serif;letter-spacing:-1px}
+.brand svg{width:38px;color:var(--rose)}
+h1{margin:0;border-left:1px solid var(--rule);font-size:14px;font-weight:500;padding-left:17px;color:var(--muted);letter-spacing:.08em}
+button,select{background:none;font:inherit;color:inherit;border:0;padding:0;cursor:pointer}
+button{white-space:nowrap;border-bottom:2px solid transparent;padding-block:8px}
+button:hover,button[aria-pressed=true]{color:var(--rose)}
+button[aria-pressed=true]{border-color:currentColor}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+nav{gap:clamp(16px,2.3vw,44px);flex-wrap:wrap;color:var(--muted)}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,29%);gap:5%;align-items:center;margin:42px 0 34px}
+figure{margin:0;min-width:0}
+#stage{aspect-ratio:1.42;position:relative;overflow:hidden;background:radial-gradient(ellipse at 42% 45%,#253c47,#071116);--split:50%}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+canvas:focus-visible{outline-offset:-3px}
+#divider{pointer-events:none;position:absolute;top:0;height:100%;left:var(--split);width:1px;background:#fff3e7bd}
+#divider b{position:absolute;top:50%;display:grid;place-items:center;transform:translate(-50%,-50%);background:var(--paper);width:42px;height:42px;border-radius:50%;font:23px/1 sans-serif;color:#16272e;box-shadow:0 1px 14px #1207003d}
+#slider{position:absolute;inset:0 auto 0 -22px;margin:auto;width:calc(100% + 44px);height:46px;appearance:none;pointer-events:none;opacity:0;touch-action:none}
+#slider::-webkit-slider-thumb{appearance:none;width:44px;height:44px;pointer-events:auto;cursor:ew-resize}
+#slider::-moz-range-thumb{width:44px;height:44px;pointer-events:auto;cursor:ew-resize}
+#slider:focus-visible + #divider b{outline:3px solid var(--mint);outline-offset:4px}
+#stage[data-edge=true] #divider{display:none}
+#stage[data-edge=true] #slider:not(:focus-visible)::-webkit-slider-thumb{pointer-events:none}
+#stage[data-edge=true] #slider:focus-visible + #divider{display:block}
+#error{position:absolute;inset:24% 10% auto;text-align:center;color:var(--muted)}
+.tools{font-size:14px;color:var(--muted);margin:10px 0}
+#reset{color:var(--paper)}
+section{min-width:0}
+h2{font-weight:550;line-height:1.25;font-size:clamp(32px,3.4vw,52px);letter-spacing:.04em;margin:8px 0 10px}
+#source,small{color:var(--muted);font:12px/1.6 var(--mono);overflow-wrap:anywhere}
+#source{letter-spacing:.08em;color:var(--rose)}
+p{color:var(--muted);font-size:14px;margin:13px 0}
+.choice{border-top:1px solid var(--rule);padding:18px 0 12px;--accent:var(--mint)}
+.choice + .choice{--accent:var(--rose)}
+.control{gap:10px}label{font-weight:600;color:var(--accent)}
+select{min-width:0;max-width:83%;font:13px/1.5 var(--mono);border:1px solid var(--rule);border-radius:4px;padding:8px}
+output{display:flex;align-items:baseline;gap:16px;margin-top:6px;color:var(--muted);font-size:13px}
+strong{font:clamp(34px,3vw,45px)/1.22 Georgia,serif;color:var(--accent);letter-spacing:-1px}
+#note{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;margin:0}
+footer{border-top:1px solid var(--rule);padding:18px 0 28px;color:var(--muted);font-size:12px;gap:12px;flex-wrap:wrap}
+footer small{white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:940px){article{gap:3%;grid-template-columns:minmax(0,1fr) 285px}.modes{gap:14px}}
+@media(max-width:760px){
+  main{width:91%}header{gap:0;padding:16px 0 0;min-height:72px}header:has(nav[hidden]){padding-bottom:14px}
+  .brand b{font-size:23px}.brand svg{width:31px}.brand{gap:10px}h1{padding-left:10px;font-size:12px}
+  nav{width:100%;margin-top:5px}article{display:block;margin:16px 0}#stage{aspect-ratio:1.1}
+  .tools{font-size:13px;gap:8px;margin:5px 0 20px}.modes{gap:12px}h2{font-size:30px;margin:4px 0}
+  .choice{padding:13px 0}p{margin:10px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+<path d="M20 4C13 1 5 13 5 22S11 42 17 40Q22 40 20 30V4ZM25 4C33 2 39 14 39 22S33 42 27 40Q23 40 25 30V4Z"/>
+<path d="M16 10Q9 16 13 23T16 35M28 10Q35 16 31 23T28 35M6 19L11 18M39 19L33 18M8 32L14 27M36 32L30 27"/>
+</svg><b>Catsurfer</b><h1>脑回轮廓 3D 对照</h1></div>
+<nav aria-label="切换物种"></nav>
+</header>
+<article>
+<figure>
+<div id="stage">
+<canvas id="orbit" tabindex="0" aria-label="拖动或用方向键旋转，滚轮、双指或加减键缩放，Home 键复位"></canvas>
+<input type="range" id="slider" min="0" max="100" value="50" aria-label="左侧模型所占比例">
+<div id="divider" aria-hidden="true"><b>↔</b></div>
+<p id="error" hidden>此浏览器无法启动 WebGL。可用支持 WebGL 的浏览器打开本地文件，或直接查看下方测量结果。</p>
+</div>
+<figcaption class="tools">
+<div class="modes"><button value="100">只看左侧</button><button value="50">左右对照</button><button value="0">只看右侧</button></div>
+<button id="reset">复位</button>
+</figcaption>
+</figure>
+<section aria-live="polite">
+<div id="source"></div>
+<h2></h2>
+<p>拖动圆钮比较轮廓。拖动模型旋转，滚轮或双指缩放。两侧共用一个机位。</p>
+<div class="choice"><div class="control"><label for="left">左侧</label><select id="left"></select></div><output for="left"></output></div>
+<div class="choice"><div class="control"><label for="right">右侧</label><select id="right"></select></div><output for="right"></output></div>
+<p id="note">菜单显示实际恢复强度和采样间距。选相同间距可单独比较强度。体积偏差由完整 STL 与原始双半球估算，已扣除打印倍率。画面为简化预览。</p>
+</section>
+</article>
+<footer><span>按各自外接框居中，保留半球摆放间距。图像仅用于观察形态，不用于解剖测量。</span><small>CATSURFER　/　3D</small></footer>
+</main>
+<script id="data" type="application/json"><!--MODELS--></script>
+<script>
+/*NAMES*/
+/*VIEWER*/
+const $ = id => document.getElementById(id)
+const sets = JSON.parse($('data').textContent)
+const species = [...new Set(sets.map(s=>s.species))]
+const viewer = createViewer($('orbit'))
+const nav = document.querySelector('nav')
+const selectors = [$('left'),$('right')]
+const modes = document.querySelectorAll('.modes button')
+let versions
+function divide(value) {
+  $('slider').value = value
+  $('stage').style.setProperty('--split',value+'%')
+  $('stage').dataset.edge = String(value===0 || value===100)
+  for (const b of modes) b.setAttribute('aria-pressed',String(+b.value===value))
+  viewer?.setSplit(value/100)
+}
+function percent(n) { return Number((n*100).toFixed(2))+'%' }
+function describe(s) {
+  const [l,r] = s.applied.map(percent)
+  return '强度 '+(l===r?l:l+'/'+r)+' · '+s.pitch_mm.toFixed(3)+' mm'
+}
+function show(keepView) {
+  const pair = selectors.map(el=>versions[el.selectedIndex])
+  pair.forEach((s,i)=>{
+    const n = s.volume_change
+    const value = document.createElement('strong')
+    value.textContent = (n<0?'−':n>0?'+':'')+Math.abs(n).toFixed(2)+'%'
+    document.querySelectorAll('output')[i].replaceChildren(value,'体积偏差')
+  })
+  viewer?.load(pair[0].files[0].preview,keepView,pair[1].files[0].preview)
+}
+function choose(id) {
+  versions = sets.filter(s=>s.species===id)
+  for (const b of nav.children) b.setAttribute('aria-pressed',String(b.value===id))
+  const name = names.get(id)?.[0] || id
+  document.querySelector('h2').textContent = name+' · 双半球'
+  $('source').textContent = versions[0].source
+  selectors.forEach((el,i)=>{
+    el.replaceChildren(...versions.map((s,j)=>new Option(describe(s),j)))
+    el.selectedIndex = i ? versions.length-1 : 0
+    el.onchange = ()=>show(true)
+  })
+  divide(50)
+  show(false)
+}
+for (const id of species) {
+  const b = document.createElement('button')
+  b.textContent = names.get(id)?.[0] || id
+  b.value = id
+  b.onclick = ()=>choose(id)
+  nav.append(b)
+}
+nav.hidden = species.length===1
+if (!viewer) {
+  $('error').hidden = false
+  $('slider').hidden = $('divider').hidden = document.querySelector('.tools').hidden = true
+}
+$('slider').oninput = e=>divide(+e.target.value)
+for (const b of modes) b.onclick = ()=>divide(+b.value)
+$('reset').onclick = ()=>{ viewer?.reset(); divide(50) }
+choose(species[0])
+</script>
+</body>
+</html>

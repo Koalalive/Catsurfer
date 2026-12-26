@@ -1,0 +1,179 @@
+{
+  "units": "mm",
+  "scale": 2.0,
+  "species": "cat",
+  "atlas": "CATLAS",
+  "subdivision": "Blender Smooth + Catmull-Clark",
+  "puff_mm": 0,
+  "note": "Surfaces processed for display and printing. Use source data for morphometry. This report covers the joined CATLAS print only.",
+  "cortex": {
+    "source": "scanner RAS via orig.mgz",
+    "raw_stats": {
+      "lh": {
+        "vertices": 19903,
+        "faces": 39802,
+        "watertight": true,
+        "winding_consistent": true,
+        "vertex_manifold": true,
+        "self_intersection_pairs": 18,
+        "euler_number": 2,
+        "components": 1,
+        "area_mm2": 5032.75,
+        "volume_mm3": 11348.08215,
+        "extents_mm": [
+          20.50963,
+          48.48722,
+          32.19223
+        ],
+        "bounds_mm": [
+          [
+            -1.15132,
+            -30.13608,
+            -13.90057
+          ],
+          [
+            19.35831,
+            18.35114,
+            18.29166
+          ]
+        ],
+        "dihedral_deg": {
+          "median": 14.616,
+          "p95": 74.014,
+          "p99": 143.087,
+          "max": 180.0
+        }
+      },
+      "rh": {
+        "vertices": 19867,
+        "faces": 39730,
+        "watertight": true,
+        "winding_consistent": true,
+        "vertex_manifold": true,
+        "self_intersection_pairs": 16,
+        "euler_number": 2,
+        "components": 1,
+        "area_mm2": 4985.8287,
+        "volume_mm3": 11273.22886,
+        "extents_mm": [
+          20.41068,
+          51.16836,
+          31.92722
+        ],
+        "bounds_mm": [
+          [
+            -19.18295,
+            -30.98594,
+            -13.63762
+          ],
+          [
+            1.22772,
+            20.18242,
+            18.2896
+          ]
+        ],
+        "dihedral_deg": {
+          "median": 13.899,
+          "p95": 73.187,
+          "p99": 144.993,
+          "max": 180.0
+        }
+      }
+    },
+    "taubin_presmooth": 6,
+    "grid_shape": [
+      297,
+      375,
+      257
+    ],
+    "voxel_size_mm": 0.1597284,
+    "gaussian_sigma_vox": 5.625,
+    "gaussian_sigma_mm": 0.898472,
+    "level": 0.38,
+    "relaxation_passes": 10,
+    "marching_cubes_step": 2,
+    "overlap_mm3": 342.73887,
+    "preserve_folds": true,
+    "lh": {
+      "components_kept": 1,
+      "small_shells_removed": 1,
+      "recontoured": false,
+      "foreground_mm3": 11160.09415,
+      "fullness": {
+        "applied": 1.0,
+        "max_displacement_mm": 0.706185,
+        "target_volume_mm3": 11348.08215,
+        "control_volume_before_mm3": 10799.88166,
+        "control_volume_after_mm3": 11349.02945
+      }
+    },
+    "rh": {
+      "components_kept": 1,
+      "small_shells_removed": 0,
+      "recontoured": false,
+      "foreground_mm3": 11081.27611,
+      "fullness": {
+        "applied": 1.0,
+        "max_displacement_mm": 0.703189,
+        "target_volume_mm3": 11273.22886,
+        "control_volume_before_mm3": 10724.43674,
+        "control_volume_after_mm3": 11274.29329
+      }
+    },
+    "joined": {
+      "components_kept": 1,
+      "small_shells_removed": 1,
+      "recontoured": true,
+      "foreground_mm3": 22244.78525,
+      "fullness": {
+        "applied": 1.0,
+        "max_displacement_mm": 0.724494,
+        "target_volume_mm3": 22278.57215,
+        "control_volume_before_mm3": 21812.28135,
+        "control_volume_after_mm3": 22280.08086
+      }
+    },
+    "fullness": 1.0,
+    "pair_layout": "Both shells rest on Z=0. Spacing applied in XY before print scaling.",
+    "pair_translation_per_side_mm": 0.614954
+  },
+  "meshes": {
+    "cat_cortex_pial_joined": {
+      "vertices": 475466,
+      "faces": 950928,
+      "watertight": true,
+      "winding_consistent": true,
+      "vertex_manifold": true,
+      "self_intersection_pairs": 0,
+      "euler_number": 2,
+      "components": 1,
+      "area_mm2": 21810.3334,
+      "volume_mm3": 178063.75066,
+      "extents_mm": [
+        77.03181,
+        100.19258,
+        63.4397
+      ],
+      "bounds_mm": [
+        [
+          -38.51591,
+          -50.09629,
+          0.0
+        ],
+        [
+          38.51591,
+          50.09629,
+          63.4397
+        ]
+      ],
+      "dihedral_deg": {
+        "median": 1.14,
+        "p95": 5.422,
+        "p99": 9.734,
+        "max": 55.486
+      },
+      "file": "cat_cortex_pial_joined.stl",
+      "file_size_mb": 47.546
+    }
+  }
+}

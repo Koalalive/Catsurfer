@@ -2,13 +2,37 @@
 
 把哺乳动物的皮层曲面、脑区分割图或已去颅骨的 T1 转成可编辑的 Blender 场景与毫米制 STL。保留脑沟的处理使用输入表面的几何信息，平滑强度可以调整。每次导出都会重新读取 STL，检查闭合性、自交、法线方向和实际尺寸。
 
-![CATLAS 猫脑皮层的 Blender Cycles 渲染，带有独立的示意性血管图层](exports/catlas_demo/cat_cortex_pial_both_oblique.png)
+## 测试案例
 
-[下载 Blender 场景](exports/catlas_demo/cat_cortex_pial_both.blend) · [特写](exports/catlas_demo/cat_cortex_pial_both_macro.png) · [顶视](exports/catlas_demo/cat_cortex_pial_both_dorsal.png) · [侧视](exports/catlas_demo/cat_cortex_pial_both_side.png) · [三视图和尺寸](exports/catlas_demo/printable_preview.png) · [审计与复测记录](AUDIT.md) · [逐件切片结果](docs/print_checks.csv)
+**8 个物种，9 组建模案例，39 份 STL。** 每份成品都通过了网格检查和 PrusaSlicer 软件切片。点击图片查看四个 Blender 视角、实测尺寸和复现命令。
+
+<table>
+<tr>
+<td width="33%" align="center"><a href="docs/CASES.md#人脑"><img src="docs/cases/human-oblique.jpg" alt="由 fsaverage5 左右曲面生成的人脑皮层"><br><strong>人脑</strong> · GIFTI</a></td>
+<td width="33%" align="center"><a href="docs/CASES.md#猕猴"><img src="docs/cases/macaque-oblique.jpg" alt="由 NMT 模板重建的猕猴皮层"><br><strong>猕猴</strong> · T1</a></td>
+<td width="33%" align="center"><a href="docs/CASES.md#猫"><img src="docs/cases/cat-oblique.jpg" alt="由 CATLAS 模板重建的猫脑皮层"><br><strong>猫</strong> · T1</a></td>
+</tr>
+<tr>
+<td align="center"><a href="docs/CASES.md#犬脑重建"><img src="docs/cases/dog-t1-oblique.jpg" alt="犬脑 T1 与五张掩膜重建的皮层"><br><strong>狗</strong> · T1</a></td>
+<td align="center"><a href="docs/CASES.md#犬脑分区"><img src="docs/cases/dog-oblique.jpg" alt="从同一犬脑图谱的左右分区图提取的皮层"><br><strong>狗</strong> · 分区</a></td>
+<td align="center"><a href="docs/CASES.md#猪"><img src="docs/cases/pig-oblique.jpg" alt="由 PNI50 模板重建的猪脑皮层"><br><strong>猪</strong> · T1</a></td>
+</tr>
+<tr>
+<td align="center"><a href="docs/CASES.md#兔"><img src="docs/cases/rabbit-oblique.jpg" alt="从 RBT 1.0 左右标签提取的兔脑皮层"><br><strong>兔</strong> · 分区</a></td>
+<td align="center"><a href="docs/CASES.md#小鼠"><img src="docs/cases/mouse-oblique.jpg" alt="从 MouseIn 的 CCFv3 标签提取的小鼠皮层"><br><strong>小鼠</strong> · 分区</a></td>
+<td align="center"><a href="docs/CASES.md#大鼠"><img src="docs/cases/rat-oblique.jpg" alt="从 WHS 的 Osen2019 标签提取的大鼠皮层"><br><strong>大鼠</strong> · 分区</a></td>
+</tr>
+</table>
+
+各图单独取景，图中大小不能用来比较真实脑体积。血管为渲染示意，打印网格不含血管。兔、小鼠和大鼠的预览图采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)，详见[图谱来源与署名](docs/CASES.md#图谱来源与署名)。
+
+[完整案例](docs/CASES.md) · [猫脑平滑前后对比](docs/CASES.md#猫脑版本对比) · [逐件切片结果](docs/print_checks.csv) · [回归测试](docs/CASES.md#回归测试) · [审计报告](AUDIT.md)
 
 ## 直接打印猫脑
 
-**整件打印优先选择融合皮层。** 左右半球需要分色、单独摆放或展示中缝时，选独立半球或双半球文件。全脑外形来自全脑掩膜，细节与皮层表面不同。仓库只附带 CATLAS 示例，其他物种可在本地生成。
+**整件打印优先选择融合皮层。** 左右半球需要分色、单独摆放或展示中缝时，选独立半球或双半球文件。全脑外形来自全脑掩膜，细节与皮层表面不同。仓库附带 CATLAS 的 STL 和 Blender 工程，其他物种可按案例在本地生成。
+
+[下载 Blender 场景](exports/catlas_demo/cat_cortex_pial_both.blend) · [斜视](exports/catlas_demo/cat_cortex_pial_both_oblique.png) · [特写](exports/catlas_demo/cat_cortex_pial_both_macro.png) · [顶视](exports/catlas_demo/cat_cortex_pial_both_dorsal.png) · [侧视](exports/catlas_demo/cat_cortex_pial_both_side.png) · [三视图和尺寸](exports/catlas_demo/printable_preview.png)
 
 | 模型 | 原尺寸 STL | 2 倍 STL | 原尺寸外接框，毫米 |
 |---|---|---|---|

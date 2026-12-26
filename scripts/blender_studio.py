@@ -219,7 +219,11 @@ def camera(scene, obj, name, angle, span, zoom=1.0):
     rot = (-aim).to_track_quat("-Z", "Y")
     coords = np.empty(3 * len(obj.data.vertices), dtype=np.float32)
     obj.data.vertices.foreach_get("co", coords)
-    local = coords.reshape(-1, 3) @ np.asarray(rot.to_matrix())
+    # Blender 4.3 on Apple Silicon can emit spurious matmul warnings for
+    # this N-by-3 projection. Contract the three components explicitly.
+    local = np.einsum("ij,jk->ik", coords.reshape(-1, 3), np.asarray(rot.to_matrix()))
+    if not np.isfinite(local).all():
+        raise ValueError("Cannot frame a mesh with non-finite camera coordinates")
     center = rot @ Vector((local.max(0) + local.min(0)) / 2)
     cam.location = center + aim * (span * 2.7)
     cam.rotation_euler = rot.to_euler()
